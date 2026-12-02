@@ -26,13 +26,14 @@ body.locked main,body.locked header nav{visibility:hidden}
         m.textContent=error?("No se pudo enviar: "+error.message):"Revisa tu correo y abre el enlace en este dispositivo."; }); }
     if(msg) g.querySelector("#ag-msg").textContent=msg;
   }
-  document.addEventListener("DOMContentLoaded",()=>{ document.body.classList.add("locked"); });
+  let signedIn=false;
+  if(document.body) document.body.classList.add("locked"); else document.addEventListener("DOMContentLoaded",()=>{ if(!signedIn) document.body.classList.add("locked"); });
   sb.auth.getSession().then(({data})=>{ if(data.session){ resolveUser(data.session.user); } else { if(document.body) gate(true); else document.addEventListener("DOMContentLoaded",()=>gate(true)); } });
   sb.auth.onAuthStateChange((ev,session)=>{ if(session&&session.user){ gate(false); resolveUser(session.user); addBar(session.user); } if(ev==="SIGNED_OUT"){ location.reload(); } });
-  userReady.then(u=>{ const go=()=>{gate(false); addBar(u);}; if(document.body) go(); else document.addEventListener("DOMContentLoaded",go); });
-  function addBar(u){ if(document.getElementById("auth-bar")) return; const t=document.querySelector("header .top"); if(!t) return;
-    const s=document.createElement("span"); s.id="auth-bar"; s.innerHTML=`${u.email} · <button type="button">Salir</button>`; t.appendChild(s);
-    s.querySelector("button").addEventListener("click",async()=>{ Object.keys(localStorage).filter(k=>k.startsWith("cdg-readapt")).forEach(k=>localStorage.removeItem(k)); await sb.auth.signOut(); }); }
+  userReady.then(u=>{ signedIn=true; const go=()=>{gate(false); addBar(u);}; if(document.body) go(); else document.addEventListener("DOMContentLoaded",go); });
+  function addBar(u){ if(document.getElementById("auth-bar")) return; const t=document.querySelector("header .hdr-r")||document.querySelector("header .top"); if(!t) return;
+    const s=document.createElement("span"); s.id="auth-bar"; s.innerHTML=`<span class="ab-mail">${u.email} · </span><button type="button">Salir</button>`; t.appendChild(s);
+    const tb=t.querySelector("#theme-btn"); if(tb) t.insertBefore(s,tb); s.querySelector("button").addEventListener("click",async()=>{ Object.keys(localStorage).filter(k=>k.startsWith("cdg-readapt")).forEach(k=>localStorage.removeItem(k)); await sb.auth.signOut(); }); }
 
   // ---- base de datos: misma interfaz que usaba la app (colecciones y documentos) sobre la tabla docs
   const err=e=>{ const x=new Error(e&&e.message||"error"); x.code="unavailable"; return x; };

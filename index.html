@@ -56,17 +56,17 @@ header nav button{color:var(--hdr-muted)}
 header nav button:hover{color:var(--hdr-ink)}
 header nav button[aria-selected="true"]{color:var(--hdr-ink);border-color:var(--hdr-acc)}
 header nav button:focus-visible{outline:2px solid var(--hdr-acc);outline-offset:-2px}
-@media (max-width:560px){header .ver{display:none}header .top{align-items:center}header #auth-bar{font-size:12px}}
-.top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:12px 16px 4px;max-width:1100px;margin:0 auto}
+@media (max-width:560px){header .ver,header .ab-mail{display:none}header .top{align-items:center}header #auth-bar{font-size:12px}}
+.top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:12px 16px 4px;max-width:1240px;margin:0 auto}
 h1{font-family:var(--display);font-weight:700;font-size:26px;letter-spacing:.3px;margin:0;text-transform:uppercase}
 h1 span{color:var(--accent)}
 h1{display:flex;align-items:center;white-space:nowrap}
 h1 .logo{width:1.1em;height:1.1em;flex:none;margin-right:.28em}
 .ver{font-size:12px;color:var(--muted)}
-nav{display:flex;gap:4px;padding:0 12px;max-width:1100px;margin:0 auto;overflow-x:auto}
+nav{display:flex;gap:4px;padding:0 12px;max-width:1240px;margin:0 auto;overflow-x:auto}
 nav button{font:600 14px var(--body);background:none;border:0;color:var(--muted);padding:10px 12px;border-bottom:3px solid transparent;cursor:pointer;white-space:nowrap}
 nav button[aria-selected="true"]{color:var(--ink);border-color:var(--accent)}
-main{max-width:1100px;margin:0 auto;padding:16px;display:grid;gap:16px}
+main{max-width:1240px;margin:0 auto;padding:16px;display:grid;gap:16px}
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px}
 .filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
 label{display:grid;gap:4px;font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}
@@ -222,7 +222,8 @@ table.mini th,table.mini td{border:1px solid var(--line);padding:5px 6px;text-al
 table.wk td.on{background:var(--accent-soft)}
 table.wk .d{display:block;font-size:11px;color:var(--muted)}
 .wk-scroll{overflow-x:auto;width:100%;max-width:100%}
-main,.view{min-width:0;max-width:100%}
+main{min-width:0;max-width:min(1240px,100%)}
+.view{min-width:0;max-width:100%}
 #wk-body{display:grid;grid-template-columns:minmax(0,1fr)}
 #wk{overflow:hidden;min-width:0;max-width:100%;box-sizing:border-box}
 #wk-days select,#wk-days label{min-width:0;width:100%;box-sizing:border-box}
@@ -566,13 +567,14 @@ body.locked main,body.locked header nav{visibility:hidden}
         m.textContent=error?("No se pudo enviar: "+error.message):"Revisa tu correo y abre el enlace en este dispositivo."; }); }
     if(msg) g.querySelector("#ag-msg").textContent=msg;
   }
-  document.addEventListener("DOMContentLoaded",()=>{ document.body.classList.add("locked"); });
+  let signedIn=false;
+  if(document.body) document.body.classList.add("locked"); else document.addEventListener("DOMContentLoaded",()=>{ if(!signedIn) document.body.classList.add("locked"); });
   sb.auth.getSession().then(({data})=>{ if(data.session){ resolveUser(data.session.user); } else { if(document.body) gate(true); else document.addEventListener("DOMContentLoaded",()=>gate(true)); } });
   sb.auth.onAuthStateChange((ev,session)=>{ if(session&&session.user){ gate(false); resolveUser(session.user); addBar(session.user); } if(ev==="SIGNED_OUT"){ location.reload(); } });
-  userReady.then(u=>{ const go=()=>{gate(false); addBar(u);}; if(document.body) go(); else document.addEventListener("DOMContentLoaded",go); });
-  function addBar(u){ if(document.getElementById("auth-bar")) return; const t=document.querySelector("header .top"); if(!t) return;
-    const s=document.createElement("span"); s.id="auth-bar"; s.innerHTML=`${u.email} · <button type="button">Salir</button>`; t.appendChild(s);
-    s.querySelector("button").addEventListener("click",async()=>{ Object.keys(localStorage).filter(k=>k.startsWith("cdg-readapt")).forEach(k=>localStorage.removeItem(k)); await sb.auth.signOut(); }); }
+  userReady.then(u=>{ signedIn=true; const go=()=>{gate(false); addBar(u);}; if(document.body) go(); else document.addEventListener("DOMContentLoaded",go); });
+  function addBar(u){ if(document.getElementById("auth-bar")) return; const t=document.querySelector("header .hdr-r")||document.querySelector("header .top"); if(!t) return;
+    const s=document.createElement("span"); s.id="auth-bar"; s.innerHTML=`<span class="ab-mail">${u.email} · </span><button type="button">Salir</button>`; t.appendChild(s);
+    const tb=t.querySelector("#theme-btn"); if(tb) t.insertBefore(s,tb); s.querySelector("button").addEventListener("click",async()=>{ Object.keys(localStorage).filter(k=>k.startsWith("cdg-readapt")).forEach(k=>localStorage.removeItem(k)); await sb.auth.signOut(); }); }
 
   // ---- base de datos: misma interfaz que usaba la app (colecciones y documentos) sobre la tabla docs
   const err=e=>{ const x=new Error(e&&e.message||"error"); x.code="unavailable"; return x; };
