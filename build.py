@@ -13,5 +13,6 @@ for a, b in [('Se guarda solo en este navegador hasta conectar Supabase', 'Guard
     if s.count(a) == 1: s = s.replace(a, b)
 s = s.replace('Guardado en la base de datos de la app', 'Guardado en Supabase').replace('Guardado solo en este navegador', 'Sin conexión: guardado en este navegador')
 s = s.replace('<head>', '<head>\n<meta name="robots" content="noindex,nofollow">', 1)
+s = s.replace('<title>READAPT.APP</title>', '<title>READAPT.APP</title>\n<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">\n<link rel="manifest" href="/manifest.webmanifest">\n<meta name="theme-color" content="#15211b">\n<meta name="apple-mobile-web-app-title" content="READAPT">', 1)
 open('index.html', 'w', encoding='utf-8').write(s)
 print('index.html generado:', len(s), 'caracteres')
