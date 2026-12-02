@@ -218,6 +218,77 @@ main,.view{min-width:0;max-width:100%}
 #add-form textarea{width:100%;box-sizing:border-box;font:inherit;padding:6px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
 .chip.added{background:var(--accent-soft);color:var(--accent);border-color:transparent}
 .hidden{display:none!important}
+/* ===== Perfil del jugador (Evolución) ===== */
+.ev-wrap{display:grid;gap:12px;min-width:0}
+.jchips{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.jchips button{flex:0 0 auto;font:600 14px var(--body);min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;white-space:nowrap}
+.jchips button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pf-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;min-width:0}
+.pf-card h3{margin:0;font:700 20px var(--display);letter-spacing:.2px}
+.pf-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.pf-sub{font-size:13px;color:var(--muted);margin-top:2px}
+.pf-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 10px}
+.pf-kpi{background:var(--bg);border-radius:10px;padding:8px 10px;min-width:0}
+.pf-kpi b{display:block;font:700 26px/1.1 var(--display)}
+.pf-kpi span{font-size:12px;color:var(--muted)}
+.pf-kpi.late b{color:var(--crit)}
+.tl{display:flex;height:14px;border-radius:7px;overflow:hidden;background:var(--bg);border:1px solid var(--line)}
+.tl i{display:block;height:100%;min-width:3px}
+.tl i.rest{background:repeating-linear-gradient(135deg,var(--line) 0 4px,transparent 4px 8px)}
+.tl-legend{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:8px;font-size:12.5px;color:var(--muted)}
+.tl-legend span{display:inline-flex;align-items:center;gap:5px}
+.tl-legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.pf-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px 14px;margin-top:12px;font-size:14px}
+.pf-facts dt{font-size:11px}
+.pf-empty{display:grid;gap:8px;justify-items:start;font-size:14px;color:var(--muted)}
+.big-btn{font:600 16px var(--body);min-height:48px;padding:0 18px;border-radius:12px;border:0;background:var(--accent);color:#fff;cursor:pointer}
+:root[data-theme="dark"] .big-btn{color:#0f1512}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .big-btn{color:#0f1512}}
+.big-btn.ghost{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+.q{margin:0;padding:12px 0;border:0;border-top:1px solid var(--line);min-width:0}
+.q:first-of-type{border-top:0}
+.q legend,.q .ql{font:600 15px var(--body);color:var(--ink);padding:0;display:flex;justify-content:space-between;width:100%;gap:8px;text-transform:none;letter-spacing:0}
+.q .qv{font:600 13px var(--mono);color:var(--muted)}
+.q .hint{font-size:12.5px;color:var(--muted);margin:2px 0 0}
+.scale{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:4px;margin-top:8px}
+.scale.s5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.scale button,.seg button,.pick button{font:600 15px var(--body);min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;touch-action:manipulation;padding:0 4px}
+.scale button[aria-pressed="true"],.seg button[aria-pressed="true"],.pick button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.scale.pain button[aria-pressed="true"][data-hi]{background:var(--crit);border-color:var(--crit);color:#fff}
+.scale-ends{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);margin-top:4px}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;margin-top:8px}
+.pick{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.pick button{min-height:40px;padding:0 12px;border-radius:999px;font-size:14px}
+.stepper{display:flex;align-items:center;gap:8px;margin-top:8px}
+.stepper button{width:48px;height:48px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 22px var(--body);cursor:pointer;touch-action:manipulation}
+.stepper output{min-width:72px;text-align:center;font:700 28px var(--display)}
+.daypick{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.daypick input[type=date],.sheet input[type=date]{font:15px var(--body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 10px;min-height:44px;box-sizing:border-box}
+.sheet textarea,.dl-note textarea{width:100%;box-sizing:border-box;font:15px var(--body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;min-height:70px}
+.dl-edit{background:var(--warn-soft);color:var(--ink);border-radius:10px;padding:8px 10px;font-size:13.5px;margin:4px 0 6px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.savebar{position:sticky;bottom:0;margin:12px -14px -14px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:var(--surface);border-top:1px solid var(--line);border-radius:0 0 14px 14px;display:flex;gap:10px;align-items:center;z-index:5}
+.savebar .sum{flex:1;font-size:12.5px;color:var(--muted);min-width:0}
+.savebar .big-btn{flex:0 0 auto}
+.reg-list{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}
+.reg-list li{border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;align-items:center}
+.reg-list .rd{font:600 14px var(--body)}
+.reg-list .rv{display:flex;flex-wrap:wrap;gap:4px;grid-column:1/-1}
+.reg-list .rv .chip{font-size:12px}
+.reg-list .rn{grid-column:1/-1;font-size:13px;color:var(--muted)}
+.reg-list .ra{display:flex;gap:12px}
+.sheet .ov-box{width:min(560px,100%);max-height:none}
+.sheet h2{margin:0 0 4px;font:700 22px var(--display)}
+.sheet .ref{background:var(--accent-soft);border-radius:10px;padding:8px 10px;font-size:13px;margin-top:8px}
+.sheet .sheet-foot{position:sticky;bottom:0;background:var(--surface);display:flex;gap:8px;justify-content:flex-end;padding:12px 0 calc(4px + env(safe-area-inset-bottom));border-top:1px solid var(--line);margin-top:8px}
+.sheet input[type=text]{min-height:44px;box-sizing:border-box}
+@media (max-width:560px){
+  .scale{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .scale.s5{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .scale button{min-height:46px;font-size:16px}
+  .sheet.ov{padding:0;align-items:flex-end}
+  .sheet .ov-box{border-radius:16px 16px 0 0;min-height:70vh;max-height:94vh;overflow:auto}
+  .pf-kpi b{font-size:22px}
+}
 .schema code{font:500 12.5px var(--mono)}
 @media (prefers-reduced-motion:no-preference){.card{transition:border-color .15s}}
 </style>
@@ -341,19 +412,30 @@ main,.view{min-width:0;max-width:100%}
 <section id="v-evolucion" class="view hidden" aria-labelledby="tab-evo">
   <div class="panel">
     <div class="sectionhead"><h2>Evolución</h2><span class="count" id="e-ctx"></span></div>
-    <div class="filters" style="margin-bottom:12px"><label for="e-jug">Jugador<select id="e-jug"></select></label></div>
-    <form id="e-form" class="e-form">
-      <label for="e-fecha">Fecha<input type="date" id="e-fecha"></label>
-      <label for="e-dolor">Dolor en la sesión (0-10)<input type="number" min="0" max="10" step="1" id="e-dolor"></label>
-      <label for="e-dolor24">Dolor a las 24 h (0-10)<input type="number" min="0" max="10" step="1" id="e-dolor24"></label>
-      <label for="e-rpe">RPE de la sesión (0-10)<input type="number" min="0" max="10" step="1" id="e-rpe"></label>
-      <label for="e-min">Minutos<input type="number" min="0" step="5" id="e-min"></label>
-      <label for="e-nota">Nota<input type="text" id="e-nota"></label>
-      <button class="btn primary" type="submit">Guardar registro</button>
-    </form>
-    <p class="note" style="margin:8px 0 0">Los resultados de los tests se apuntan en los criterios de cada fase, en el Plan. El dolor que marca el jugador al terminar su sesión también aparece aquí.</p>
+    <label for="e-jug" class="hidden">Jugador<select id="e-jug"></select></label>
+    <div class="jchips" id="e-chips" role="group" aria-label="Jugador"></div>
+    <div class="ev-wrap">
+      <div class="pf-card" id="pf-card"></div>
+      <form class="pf-card" id="e-form" novalidate>
+        <div class="pf-top"><div><h3>Registro del día</h3><div class="pf-sub" id="dl-ctx">Toca los números; lo que no rellenes se queda vacío.</div></div></div>
+        <div id="dl-edit"></div>
+        <div class="q"><div class="ql">Día</div>
+          <div class="daypick"><div class="seg" style="margin:0;flex:0 0 auto"><button type="button" data-day="0">Hoy</button><button type="button" data-day="1">Ayer</button></div><input type="date" id="e-fecha" aria-label="Fecha del registro"></div></div>
+        <fieldset class="q" data-scale="dolor"><legend>Dolor en la sesión <span class="qv" data-out="dolor">—</span></legend><div class="scale pain" data-k="dolor"></div><div class="scale-ends"><span>0 sin dolor</span><span>10 el peor</span></div></fieldset>
+        <fieldset class="q" data-scale="dolor24"><legend>Dolor a las 24 h <span class="qv" data-out="dolor24">—</span></legend><div class="scale pain" data-k="dolor24"></div><p class="hint">Rellénalo al día siguiente, desde el mismo registro.</p></fieldset>
+        <fieldset class="q" data-scale="rpe"><legend>Esfuerzo de la sesión (RPE) <span class="qv" data-out="rpe">—</span></legend><div class="scale" data-k="rpe"></div><p class="hint" id="rpe-txt">0 reposo · 3 suave · 5 duro · 7 muy duro · 10 máximo</p></fieldset>
+        <fieldset class="q"><legend>Minutos <span class="qv" data-out="min">—</span></legend>
+          <div class="stepper"><button type="button" data-step="-5" aria-label="Quitar 5 minutos">−</button><output id="min-out">—</output><button type="button" data-step="5" aria-label="Añadir 5 minutos">+</button></div>
+          <div class="pick" id="min-pick"><button type="button" data-min="20">20 min</button><button type="button" data-min="30">30 min</button><button type="button" data-min="45">45 min</button><button type="button" data-min="60">60 min</button><button type="button" data-min="75">75 min</button><button type="button" data-min="90">90 min</button></div></fieldset>
+        <fieldset class="q" data-scale="sueno"><legend>Sueño <span class="qv" data-out="sueno">—</span></legend><div class="scale s5" data-k="sueno"></div><div class="scale-ends"><span>1 muy mal</span><span>5 muy bien</span></div></fieldset>
+        <fieldset class="q" data-scale="fatiga"><legend>Cómo de fresco está <span class="qv" data-out="fatiga">—</span></legend><div class="scale s5" data-k="fatiga"></div><div class="scale-ends"><span>1 muy cansado</span><span>5 muy fresco</span></div></fieldset>
+        <details class="q dl-note"><summary class="ql" style="cursor:pointer">Nota (opcional)</summary><label for="e-nota" class="hidden">Nota</label><textarea id="e-nota" rows="2" placeholder="Molestia al frenar, cambió de botas…"></textarea></details>
+        <div class="savebar"><div class="sum" id="dl-sum">Sin datos todavía</div><button class="big-btn" type="submit" id="dl-save">Guardar</button></div>
+      </form>
+    </div>
+    <p class="note" style="margin:8px 0 0">Los tests se apuntan en los criterios de cada fase, en el Plan. El dolor que marca el jugador al terminar su sesión también aparece en los gráficos.</p>
     <div id="e-charts"></div>
-    <h3 style="margin:16px 0 4px">Registros</h3><ul class="e-list" id="e-list"></ul>
+    <h3 style="margin:16px 0 4px">Registros</h3><ul class="reg-list" id="e-list"></ul>
     <h3 style="margin:16px 0 4px">Progresión aplicada</h3><ul class="e-list" id="e-prog"></ul>
   </div>
 </section>
@@ -385,6 +467,26 @@ main,.view{min-width:0;max-width:100%}
     <p id="conf-text" style="font-size:15px;line-height:1.5"></p>
     <div class="row" style="justify-content:flex-end;gap:8px"><button class="btn" type="button" id="conf-no">Cancelar</button><button class="btn primary" type="button" id="conf-ok">Borrar</button></div>
   </div>
+</div>
+
+<div id="lx-ov" class="ov sheet hidden" role="dialog" aria-modal="true" aria-labelledby="lx-title">
+  <form class="ov-box" id="lx-form" novalidate>
+    <h2 id="lx-title">Datos de la lesión</h2>
+    <p class="pf-sub" id="lx-who"></p>
+    <div class="q"><div class="ql">Fecha de la lesión</div><div class="daypick"><div class="seg" style="margin:0"><button type="button" data-lxday="0">Hoy</button><button type="button" data-lxday="1">Ayer</button></div><input type="date" id="lx-fecha" aria-label="Fecha de la lesión"></div></div>
+    <fieldset class="q"><legend>Lado</legend><div class="seg" data-lx="lado"></div></fieldset>
+    <fieldset class="q"><legend>Mecanismo</legend><div class="pick" data-lx="mec"></div></fieldset>
+    <fieldset class="q"><legend>Grado</legend><div class="pick" data-lx="grado"></div>
+      <label for="lx-diag" style="margin-top:10px">Diagnóstico (opcional)<input type="text" id="lx-diag" placeholder="p. ej. bíceps femoral, unión miotendinosa"></label></fieldset>
+    <fieldset class="q"><legend>Prueba de imagen</legend><div class="pick" data-lx="img"></div>
+      <div class="daypick" id="lx-imgf-row"><label for="lx-imgf" style="margin:0">Fecha de la prueba<input type="date" id="lx-imgf"></label></div></fieldset>
+    <fieldset class="q"><legend>Alta prevista</legend>
+      <div class="pick" id="lx-plus"><button type="button" data-plus="2">+2 sem</button><button type="button" data-plus="3">+3 sem</button><button type="button" data-plus="4">+4 sem</button><button type="button" data-plus="6">+6 sem</button><button type="button" data-plus="8">+8 sem</button><button type="button" data-plus="12">+12 sem</button></div>
+      <div class="daypick"><input type="date" id="lx-alta" aria-label="Fecha prevista de alta"><span class="pf-sub" id="lx-alta-txt"></span></div>
+      <div class="ref" id="lx-ref"></div></fieldset>
+    <details class="q"><summary class="ql" style="cursor:pointer">Notas (opcional)</summary><textarea id="lx-nota" rows="3"></textarea></details>
+    <div class="sheet-foot"><button class="big-btn ghost" type="button" id="lx-cancel">Cancelar</button><button class="big-btn" type="submit">Guardar</button></div>
+  </form>
 </div>
 
 <!-- HISTORIAL -->
@@ -459,6 +561,15 @@ const TC=[{"id": "TC-01", "n": "Calentamiento dinámico de campo", "f": "TC", "k
 const TC_TIPOS=Array.from(new Set(TC.map(t=>t.k)));
 let PROP=[]; try{PROP=JSON.parse(localStorage.getItem("cdg-readapt-propios")||"[]")}catch(e){PROP=[]}
 const byId=Object.fromEntries(EX.concat(TC).concat(PROP).map(e=>[e.id,e]));
+// Mantenimiento de fuerza (GEN-16 en F4, GEN-18 tras el alta): ejercicios concretos según la lesión
+const MANT={isquios:["POST-10","CORE-13"],aductor:["ADU-07","ADU-22"],pubalgia:["ADU-07","ADU-22"],recto:["CUA-10","CUA-34"],gemelo:["PIE-27","CUA-34"],
+  lca:["CUA-34","CUA-08","CUA-35"],tobillo:["PIE-27","CUA-34"],tendinopatia:["CUA-08","CUA-34"],cadera:["CORE-13","ADU-22"],lumbalgia:["CORE-13","CORE-14"],
+  lli:["CUA-34","CUA-35"],menisco:["CUA-34","CUA-35"],contusion:["CUA-34","CUA-10"],hombro:["SUP-26","SUP-24"],crecimiento:["CUA-35","PIE-27"],metatarso:["PIE-27","CUA-34"]};
+const MANT_NOTA={crecimiento:" En lesiones de crecimiento, carga moderada y sin dolor (RPE 6-7), no máxima.",hombro:" Además, el tren inferior del plan habitual."};
+function mantIds(){ return (MANT[state.les]||[]).filter(id=>byId[id]); }
+["GEN-16","GEN-18"].forEach(id=>{ const e=byId[id]; if(!e) return; const n0=e.n, x0=e.x;
+  Object.defineProperty(e,"n",{configurable:true,enumerable:true,get(){ const ids=mantIds(); return ids.length?"Mantenimiento de fuerza: "+ids.map(i=>byId[i].n).join(" + "):n0; }});
+  Object.defineProperty(e,"x",{configurable:true,enumerable:true,get(){ const ids=mantIds(); return ids.length?x0+" Ejercicios: "+ids.map(i=>byId[i].n+" ("+i+")").join(", ")+"."+(MANT_NOTA[state.les]||""):x0; }}); });
 
 // estado
 const state={les:"isquios",pos:"extremo",eta:"senior",ph:2,prev:true,jug:"",swap:{},off:{},on:{},tcOn:{},extra:[],mod:"ind",tct:"",_mk:null};
@@ -829,7 +940,7 @@ async function deleteSession(id){
   SES=SES.filter(s=>s.id!==id); saveSesLocal(); renderHist();
   if(DB){try{await DB.collection("sesiones").doc(id).delete()}catch(e){}}
 }
-async function persistPlayer(p){ if(!DB||p.ej) return; const body={nom:p.nom,pos:p.pos,eta:p.eta,les:p.les,ph:+p.ph}; try{await DB.collection("jugadores").doc(p.id).set(body)}catch(e){} }
+async function persistPlayer(p){ if(!DB||p.ej) return; const body={nom:p.nom,pos:p.pos,eta:p.eta,les:p.les,ph:+p.ph}; if(p.lx) body.lx=p.lx; try{await DB.collection("jugadores").doc(p.id).set(body)}catch(e){} }
 async function removePlayerDb(id){ if(!DB) return; try{await DB.collection("jugadores").doc(id).delete()}catch(e){} }
 const TIPOS={["plan-semanal"]:"Plan semanal",plan:"Guardada",["pdf-entrenador"]:"PDF entrenador",["pdf-jugador"]:"PDF jugador",realizada:"Realizada por el jugador"};
 const DEC={progresar:"Progresar: +1 serie",mantener:"Mantener la carga",bajar:"Bajar: −1 serie",parar:"Parar y avisar al médico"};
@@ -1053,6 +1164,7 @@ function renderEvo(){
   const sj=$("#e-jug"); if(!sj) return;
   const keep=sj.value||state.jug||""; opts(sj,[["","Sin jugador (general)"]].concat(players.map(p=>[p.id,p.nom])),keep);
   const jid=sj.value, p=players.find(x=>x.id===jid), les=p?p.les:state.les;
+  renderChips(jid); renderProfile(p); dlSync();
   $("#e-ctx").textContent=(p?p.nom.replace(/^Ejemplo · /,"")+" · ":"")+LES.find(l=>l.k===les).n+" · "+PH[p?+p.ph:state.ph].k;
   const seg=SEG.filter(s=>(s.jugadorId||"")===jid).sort((a,b)=>a.fecha.localeCompare(b.fecha));
   const real=SES.filter(s=>s.origen==="realizada"&&(s.jugadorId||"")===jid).map(s=>({f:s.fecha.slice(0,10),v:+s.dolor}));
@@ -1066,10 +1178,16 @@ function renderEvo(){
   const valS=[{n:"Jugador",data:vals.filter(s=>s.valJug!=null).map(s=>({f:s.fecha.slice(0,10),v:s.valJug}))},{n:"Entrenador",data:vals.filter(s=>s.valEnt!=null).map(s=>({f:s.fecha.slice(0,10),v:s.valEnt}))}];
   $("#e-charts").innerHTML=lineChart({title:"Dolor (0-10)",series:dolorS,yMax:10,ticks:5,ref:3,refLabel:"Límite 3/10",marks})
     +barChart({title:"Carga semanal (RPE × minutos)",data:carga,unit:"UA"})
+    +lineChart({title:"Bienestar (1-5)",series:[{n:"Sueño",data:seg.filter(s=>s.sueno!=null&&s.sueno!=="").map(s=>({f:s.fecha,v:+s.sueno}))},{n:"Fresco",data:seg.filter(s=>s.fatiga!=null&&s.fatiga!=="").map(s=>({f:s.fecha,v:+s.fatiga}))}],yMin:1,yMax:5,ticks:4,marks})
     +lineChart({title:"Valoración de las sesiones (1-5)",series:valS,yMin:1,yMax:5,ticks:4,ref:4,refLabel:"Bien (4)"})
     +lineChart({title:"Tests frente al lado sano o a los valores previos (%)",series:pct,yMin:50,yMax:110,ticks:6,ref:90,refLabel:"Objetivo 90 %",unit:" %",marks});
   renderProg();
-  $("#e-list").innerHTML=seg.length?seg.slice().reverse().slice(0,30).map(s=>`<li><span>${new Date(s.fecha).toLocaleDateString("es-ES")} · ${PH[s.fase]?PH[s.fase].k:""} · dolor ${s.dolor===""?"—":s.dolor}/10, a las 24 h ${s.dolor24===""?"—":s.dolor24}/10 · RPE ${s.rpe===""?"—":s.rpe} × ${s.min===""?"—":s.min} min${s.nota?" · "+esc(s.nota):""}</span><button class="lnk" data-segdel="${s.id}">Borrar</button></li>`).join(""):`<li class="empty">Sin registros. Añade el primero arriba.</li>`;
+  const has=v=>v!=null&&v!=="";
+  $("#e-list").innerHTML=seg.length?seg.slice().reverse().slice(0,30).map(s=>{ const c=[];
+      if(has(s.dolor)) c.push(`<span class="chip">Dolor ${s.dolor}/10</span>`); if(has(s.dolor24)) c.push(`<span class="chip">24 h ${s.dolor24}/10</span>`);
+      if(has(s.rpe)) c.push(`<span class="chip">RPE ${s.rpe}${has(s.min)?" × "+s.min+" min":""}</span>`); else if(has(s.min)) c.push(`<span class="chip">${s.min} min</span>`);
+      if(has(s.sueno)) c.push(`<span class="chip">Sueño ${s.sueno}/5</span>`); if(has(s.fatiga)) c.push(`<span class="chip">Fresco ${s.fatiga}/5</span>`);
+      return `<li><span class="rd">${fmtDia(s.fecha)}${PH[s.fase]?` <span class="chip ph" style="background:${phColor(s.fase)}">${PH[s.fase].k}</span>`:""}</span><span class="ra"><button class="lnk" type="button" data-segedit="${s.id}">Editar</button><button class="lnk" type="button" data-segdel="${s.id}">Borrar</button></span><span class="rv">${c.join("")||'<span class="pf-sub">Sin valores</span>'}</span>${s.nota?`<span class="rn">${esc(s.nota)}</span>`:""}</li>`; }).join(""):`<li class="empty">Sin registros todavía.</li>`;
 }
 
 // ===================== PLAN SEMANAL =====================
@@ -1120,6 +1238,127 @@ function buildPdfWeek(){
   doc.setFontSize(8); doc.setTextColor(120); doc.text(pdfTxt("Si el dolor pasa de 3/10 o aumenta al día siguiente, repetir la semana anterior. Validar con el servicio médico."),M,205);
   return doc;
 }
+
+// ===================== PERFIL DEL JUGADOR (EVOLUCIÓN) =====================
+const LX_LADO=[["izq","Izquierdo"],["der","Derecho"],["ambos","Ambos"],["na","No aplica"]];
+const LX_MEC=[["sprint","Sprint"],["golpeo","Golpeo"],["cod","Cambio de dirección"],["salto","Salto o caída"],["contacto","Contacto o golpe"],["estiramiento","Estiramiento"],["sobrecarga","Sobrecarga"],["otro","Otro"]];
+const LX_GRADO=[["g1","Grado 1"],["g2","Grado 2"],["g3","Grado 3"],["total","Rotura completa"],["sc","Sin clasificar"]];
+const LX_IMG=[["eco","Ecografía"],["rm","Resonancia"],["rx","Radiografía"],["tac","TAC"],["no","Ninguna"]];
+const lbl=(L,k)=>(L.find(x=>x[0]===k)||[,""])[1];
+const DAY=86400000;
+function isoDay(d){ const x=new Date(d); x.setMinutes(x.getMinutes()-x.getTimezoneOffset()); return x.toISOString().slice(0,10); }
+function hoyL(){ return isoDay(new Date()); }
+function daysBetween(a,b){ return Math.round((new Date(b+"T12:00:00")-new Date(a+"T12:00:00"))/DAY); }
+function addDays(f,n){ const d=new Date(f+"T12:00:00"); d.setDate(d.getDate()+n); return isoDay(d); }
+function fmtDia(f){ const t=hoyL(); if(f===t) return "Hoy"; if(f===addDays(t,-1)) return "Ayer"; return new Date(f+"T12:00:00").toLocaleDateString("es-ES",{weekday:"short",day:"numeric",month:"short"}); }
+function evJid(){ return $("#e-jug").value||""; }
+function renderChips(jid){
+  const list=[["","General"]].concat(players.map(p=>[p.id,p.nom.replace(/^Ejemplo · /,"")]));
+  $("#e-chips").innerHTML=list.map(([id,n])=>`<button type="button" data-ej="${id}" aria-pressed="${id===jid}">${esc(n)}</button>`).join("");
+  const on=$("#e-chips").querySelector('[aria-pressed="true"]'); if(on&&on.scrollIntoView&&!renderChips._done){ renderChips._done=true; }
+}
+$("#e-chips").addEventListener("click",ev=>{ const b=ev.target.closest("[data-ej]"); if(!b) return; $("#e-jug").value=b.dataset.ej; dl.loadedFor=null; renderEvo(); });
+function phaseSegments(p){
+  const lx=p.lx||{}; if(!lx.fecha) return null;
+  const c=CRITS[p.id+"|"+p.les]||{cambios:[]}; const today=hoyL();
+  const ch=(c.cambios||[]).filter(m=>m.f>=lx.fecha).slice().sort((a,b)=>a.f.localeCompare(b.f));
+  const segs=[]; let start=lx.fecha, cur=ch.length?ch[0].de:PH[+p.ph].k;
+  ch.forEach(m=>{ segs.push({k:m.de,d:Math.max(0,daysBetween(start,m.f))}); start=m.f; cur=m.a; });
+  if(cur!=="Alta") segs.push({k:cur,d:Math.max(0,daysBetween(start,today)),now:true});
+  return segs;
+}
+function renderProfile(p){
+  const box=$("#pf-card");
+  if(!p){ box.innerHTML=`<div class="pf-empty"><h3>Perfil</h3><p>Elige un jugador arriba para ver y rellenar su perfil de lesión. En "General" solo se guardan registros sin jugador.</p></div>`; return; }
+  const nom=p.nom.replace(/^Ejemplo · /,""), lesN=LES.find(l=>l.k===p.les).n, lx=p.lx||{}, today=hoyL();
+  const head=`<div class="pf-top"><div><h3>${esc(nom)}</h3><div class="pf-sub">${esc(lesN)}${lx.lado&&lx.lado!=="na"?" · "+lbl(LX_LADO,lx.lado).toLowerCase():""} · <span class="chip ph" style="background:${phColor(+p.ph)}">${PH[+p.ph].k}</span> ${esc(PH[+p.ph].t)}</div></div><button class="btn" type="button" id="pf-edit">${lx.fecha?"Editar":"Rellenar"}</button></div>`;
+  if(!lx.fecha){ box.innerHTML=head+`<div class="pf-empty" style="margin-top:12px"><p>Todavía no hay datos de la lesión. Con la fecha de la lesión y el alta prevista verás los días que lleva y cuánto falta.</p><button class="big-btn" type="button" data-pf="edit">Rellenar datos de la lesión</button></div>`; return; }
+  const dia=daysBetween(lx.fecha,today), alta=lx.alta||"", falta=alta?daysBetween(today,alta):null, total=alta?Math.max(1,daysBetween(lx.fecha,alta)):null;
+  const segs=phaseSegments(p)||[]; const used=segs.reduce((a,b)=>a+b.d,0); const scale=Math.max(total||0,used,1);
+  const bar=segs.map(g=>{ const i=PH.findIndex(x=>x.k===g.k); return `<i style="width:${g.d/scale*100}%;background:${phColor(i<0?0:i)}" title="${g.k}: ${g.d} días"></i>`; }).join("")+(total&&total>used?`<i class="rest" style="width:${(total-used)/scale*100}%" title="Hasta el alta prevista"></i>`:"");
+  const leg=segs.map(g=>{ const i=PH.findIndex(x=>x.k===g.k); return `<span><i style="background:${phColor(i<0?0:i)}"></i>${g.k} · ${g.d} d${g.now?" (ahora)":""}</span>`; }).join("")+(total&&total>used?`<span><i class="rest" style="background:repeating-linear-gradient(135deg,var(--line) 0 3px,transparent 3px 6px)"></i>Hasta el alta</span>`:"");
+  const kAlta=alta?(falta>=0?`<div class="pf-kpi"><b>${falta}</b><span>días hasta el alta</span></div>`:`<div class="pf-kpi late"><b>+${-falta}</b><span>días de retraso</span></div>`):`<div class="pf-kpi"><b>—</b><span>sin alta prevista</span></div>`;
+  const facts=[["Lesión",new Date(lx.fecha+"T12:00:00").toLocaleDateString("es-ES")],["Mecanismo",lbl(LX_MEC,lx.mec)],["Grado",[lbl(LX_GRADO,lx.grado),lx.diag].filter(Boolean).join(" · ")],["Imagen",[lbl(LX_IMG,lx.img),lx.imgf?new Date(lx.imgf+"T12:00:00").toLocaleDateString("es-ES"):""].filter(Boolean).join(" · ")],["Alta prevista",alta?new Date(alta+"T12:00:00").toLocaleDateString("es-ES"):""]].filter(f=>f[1]);
+  box.innerHTML=head+`<div class="pf-kpis"><div class="pf-kpi"><b>${dia}</b><span>días desde la lesión</span></div><div class="pf-kpi"><b>${PH[+p.ph].k}</b><span>fase actual</span></div>${kAlta}</div>
+    <div class="tl" role="img" aria-label="Días en cada fase desde la lesión">${bar}</div><div class="tl-legend">${leg}</div>
+    <dl class="pf-facts">${facts.map(f=>`<div><dt>${f[0]}</dt><dd>${esc(f[1])}</dd></div>`).join("")}</dl>${lx.nota?`<p class="pf-sub" style="margin-top:8px">${esc(lx.nota)}</p>`:""}`;
+}
+$("#pf-card").addEventListener("click",ev=>{ if(ev.target.closest("#pf-edit,[data-pf=edit]")) openLx(); });
+
+// ----- hoja de datos de la lesión
+const lxs={};
+function fillPick(sel,list,key){ $(sel).innerHTML=list.map(([k,n])=>`<button type="button" data-v="${k}" aria-pressed="${lxs[key]===k}">${n}</button>`).join(""); }
+function lxPaint(){ fillPick('[data-lx="lado"]',LX_LADO,"lado"); fillPick('[data-lx="mec"]',LX_MEC,"mec"); fillPick('[data-lx="grado"]',LX_GRADO,"grado"); fillPick('[data-lx="img"]',LX_IMG,"img");
+  $("#lx-imgf-row").classList.toggle("hidden",!lxs.img||lxs.img==="no");
+  const a=$("#lx-alta").value, f=$("#lx-fecha").value; $("#lx-alta-txt").textContent=a&&f?daysBetween(f,a)+" días tras la lesión":""; }
+let lxOpener=null;
+function openLx(){ const p=players.find(x=>x.id===evJid()); if(!p) return; const lx=p.lx||{};
+  Object.keys(lxs).forEach(k=>delete lxs[k]); Object.assign(lxs,{lado:lx.lado||"",mec:lx.mec||"",grado:lx.grado||"",img:lx.img||""});
+  $("#lx-fecha").value=lx.fecha||""; $("#lx-diag").value=lx.diag||""; $("#lx-imgf").value=lx.imgf||""; $("#lx-alta").value=lx.alta||""; $("#lx-nota").value=lx.nota||"";
+  $("#lx-who").textContent=p.nom.replace(/^Ejemplo · /,"")+" · "+LES.find(l=>l.k===p.les).n;
+  const L=LES.find(l=>l.k===p.les); $("#lx-ref").innerHTML=L&&L.plazo?`<strong>Referencia de plazos:</strong> ${esc(L.plazo)}`:""; $("#lx-ref").classList.toggle("hidden",!(L&&L.plazo));
+  lxPaint(); lxOpener=document.activeElement; $("#lx-ov").classList.remove("hidden"); setTimeout(()=>$("#lx-fecha").focus(),30); }
+function closeLx(){ $("#lx-ov").classList.add("hidden"); if(lxOpener&&lxOpener.focus) try{lxOpener.focus()}catch(e){} }
+$("#lx-cancel").addEventListener("click",closeLx);
+$("#lx-ov").addEventListener("click",ev=>{ if(ev.target.id==="lx-ov") closeLx();
+  const pk=ev.target.closest("[data-lx] button"); if(pk){ const key=pk.parentElement.dataset.lx; lxs[key]=lxs[key]===pk.dataset.v?"":pk.dataset.v; lxPaint(); return; }
+  const d=ev.target.closest("[data-lxday]"); if(d){ $("#lx-fecha").value=addDays(hoyL(),-(+d.dataset.lxday)); lxPaint(); return; }
+  const pl=ev.target.closest("[data-plus]"); if(pl){ const f=$("#lx-fecha").value||hoyL(); if(!$("#lx-fecha").value) $("#lx-fecha").value=f; $("#lx-alta").value=addDays(f,7*(+pl.dataset.plus)); lxPaint(); } });
+["#lx-fecha","#lx-alta"].forEach(id=>$(id).addEventListener("change",lxPaint));
+document.addEventListener("keydown",ev=>{ if(ev.key==="Escape"&&!$("#lx-ov").classList.contains("hidden")) closeLx(); });
+$("#lx-form").addEventListener("submit",ev=>{ ev.preventDefault(); const p=players.find(x=>x.id===evJid()); if(!p) return;
+  const f=$("#lx-fecha").value, a=$("#lx-alta").value;
+  if(!f){ toast("Pon la fecha de la lesión"); $("#lx-fecha").focus(); return; }
+  if(f>hoyL()){ toast("La fecha de la lesión no puede ser futura"); return; }
+  if(a&&a<f){ toast("El alta prevista es anterior a la lesión"); return; }
+  const lx={fecha:f}; if(lxs.lado) lx.lado=lxs.lado; if(lxs.mec) lx.mec=lxs.mec; if(lxs.grado) lx.grado=lxs.grado; if(lxs.img) lx.img=lxs.img;
+  const diag=$("#lx-diag").value.trim(), imgf=$("#lx-imgf").value, nota=$("#lx-nota").value.trim();
+  if(diag) lx.diag=diag; if(imgf&&lxs.img&&lxs.img!=="no") lx.imgf=imgf; if(a) lx.alta=a; if(nota) lx.nota=nota;
+  p.lx=lx; savePlayers(); persistPlayer(p); closeLx(); renderEvo(); toast("Datos de la lesión guardados"); });
+
+// ----- registro diario con botones
+const dl={v:{},id:null,loadedFor:null};
+const RPE_T=["Reposo","Muy, muy suave","Muy suave","Suave","Algo duro","Duro","Duro +","Muy duro","Muy duro +","Casi máximo","Máximo"];
+function paintScales(){ document.querySelectorAll("#e-form .scale").forEach(sc=>{ const k=sc.dataset.k, five=sc.classList.contains("s5");
+    const vals=five?[1,2,3,4,5]:[0,1,2,3,4,5,6,7,8,9,10];
+    sc.innerHTML=vals.map(v=>`<button type="button" data-k="${k}" data-v="${v}" aria-pressed="${dl.v[k]===v}" aria-label="${v}"${sc.classList.contains("pain")&&v>3?" data-hi":""}>${v}</button>`).join(""); });
+  ["dolor","dolor24","rpe","sueno","fatiga"].forEach(k=>{ const o=document.querySelector(`[data-out="${k}"]`); if(o) o.textContent=dl.v[k]==null?"—":dl.v[k]+(k==="sueno"||k==="fatiga"?"/5":"/10"); });
+  $("#rpe-txt").textContent=dl.v.rpe==null?"0 reposo · 3 suave · 5 duro · 7 muy duro · 10 máximo":RPE_T[dl.v.rpe];
+  const m=dl.v.min; $("#min-out").textContent=m==null?"—":m; document.querySelector('[data-out="min"]').textContent=m==null?"—":m+" min";
+  document.querySelectorAll("#min-pick button").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.min===m)));
+  const f=$("#e-fecha").value; document.querySelectorAll("[data-day]").forEach(b=>b.setAttribute("aria-pressed",String(f===addDays(hoyL(),-(+b.dataset.day)))));
+  const parts=[]; if(dl.v.dolor!=null) parts.push("dolor "+dl.v.dolor); if(dl.v.dolor24!=null) parts.push("24 h "+dl.v.dolor24); if(dl.v.rpe!=null) parts.push("RPE "+dl.v.rpe); if(m!=null) parts.push(m+" min"); if(dl.v.sueno!=null) parts.push("sueño "+dl.v.sueno); if(dl.v.fatiga!=null) parts.push("fresco "+dl.v.fatiga);
+  $("#dl-sum").textContent=(fmtDia(f||hoyL()))+(parts.length?" · "+parts.join(" · "):" · sin datos todavía");
+  $("#dl-save").textContent=dl.id?"Guardar cambios":"Guardar";
+  $("#dl-edit").innerHTML=dl.id?`<div class="dl-edit"><span>Ya hay un registro de ${fmtDia(f).toLowerCase()}: lo estás editando.</span><button class="lnk" type="button" id="dl-new">Vaciar</button></div>`:"";
+}
+function dlLoad(f){ const jid=evJid(); const r=SEG.find(s=>(s.jugadorId||"")===jid&&s.fecha===f);
+  dl.v={}; dl.id=null; $("#e-nota").value="";
+  if(r){ dl.id=r.id; ["dolor","dolor24","rpe","min","sueno","fatiga"].forEach(k=>{ if(r[k]!=null&&r[k]!=="") dl.v[k]=+r[k]; }); $("#e-nota").value=r.nota||""; if(r.nota) document.querySelector(".dl-note").open=true; }
+  paintScales(); }
+function dlSync(){ const jid=evJid(); if(!$("#e-fecha").value) $("#e-fecha").value=hoyL(); if(dl.loadedFor!==jid){ dl.loadedFor=jid; dlLoad($("#e-fecha").value); } else paintScales(); }
+$("#e-form").addEventListener("click",ev=>{
+  const b=ev.target.closest(".scale button"); if(b){ const k=b.dataset.k, v=+b.dataset.v; dl.v[k]=dl.v[k]===v?undefined:v; if(dl.v[k]===undefined) delete dl.v[k]; if(navigator.vibrate) try{navigator.vibrate(8)}catch(e){} paintScales(); return; }
+  const st=ev.target.closest("[data-step]"); if(st){ const n=Math.max(0,Math.min(300,(dl.v.min??0)+(+st.dataset.step))); dl.v.min=n; paintScales(); return; }
+  const mp=ev.target.closest("[data-min]"); if(mp){ const m=+mp.dataset.min; dl.v.min=dl.v.min===m?undefined:m; if(dl.v.min===undefined) delete dl.v.min; paintScales(); return; }
+  const d=ev.target.closest("[data-day]"); if(d){ $("#e-fecha").value=addDays(hoyL(),-(+d.dataset.day)); dlLoad($("#e-fecha").value); return; }
+  if(ev.target.id==="dl-new"){ dl.v={}; $("#e-nota").value=""; paintScales(); }
+});
+$("#e-fecha").addEventListener("change",()=>{ if($("#e-fecha").value>hoyL()){ toast("No se puede registrar un día futuro"); $("#e-fecha").value=hoyL(); } dlLoad($("#e-fecha").value); });
+$("#e-form").addEventListener("submit",async ev=>{ ev.preventDefault();
+  const jid=evJid(), p=players.find(x=>x.id===jid), f=$("#e-fecha").value||hoyL(), nota=$("#e-nota").value.trim();
+  const keys=["dolor","dolor24","rpe","min","sueno","fatiga"]; if(!keys.some(k=>dl.v[k]!=null)&&!nota){ toast("Toca al menos un valor"); return; }
+  const r={jugadorId:jid,jugador:p?p.nom.replace(/^Ejemplo · /,""):"",lesion:p?p.les:state.les,fase:p?+p.ph:state.ph,fecha:f,nota};
+  keys.forEach(k=>r[k]=dl.v[k]==null?"":dl.v[k]);
+  if(dl.id){ const old=SEG.find(s=>s.id===dl.id); if(old){ r.fase=old.fase; Object.assign(old,r); saveSegLocal(); renderEvo();
+      if(DB){ const b=Object.assign({},old); delete b.id; delete b.sync; try{await DB.collection("seguimiento").doc(old.id).set(b)}catch(e){} }
+      toast("Registro actualizado"); return; } }
+  await addSeg(r); dl.loadedFor=null; dl.id=(SEG.find(s=>(s.jugadorId||"")===jid&&s.fecha===f)||{}).id||null; renderEvo();
+  toast(r.dolor!==""&&+r.dolor>3?"Guardado · dolor por encima de 3/10":"Registro guardado"); });
+$("#e-list").addEventListener("click",ev=>{
+  const e=ev.target.closest("[data-segedit]"); if(e){ const r=SEG.find(s=>s.id===e.dataset.segedit); if(!r) return; $("#e-fecha").value=r.fecha; dlLoad(r.fecha); $("#e-form").scrollIntoView({behavior:"smooth",block:"start"}); return; }
+  const b=ev.target.closest("[data-segdel]"); if(!b) return; const r=SEG.find(s=>s.id===b.dataset.segdel); if(!r) return;
+  confirmBox("¿Borrar el registro de "+fmtDia(r.fecha).toLowerCase()+"?","Se borran el dolor, el esfuerzo y el bienestar de ese día. No se puede deshacer.","Borrar",async()=>{ await delSeg(r.id); if(dl.id===r.id){ dl.loadedFor=null; } renderEvo(); toast("Registro borrado"); }); });
 
 // ===================== BORRAR JUGADOR · CONFIRMACIÓN =====================
 let confOk=null;
@@ -1255,12 +1494,6 @@ $("#crit").addEventListener("click",ev=>{ if(ev.target.id!=="crit-pass"||ev.targ
     state.ph++; state.swap={}; saveCrit(); syncPlayer(); render(); toast("Ahora en "+PH[state.ph].k); }
   else { d.alta=new Date().toISOString(); d.cambios=(d.cambios||[]).concat([{f:hoy(),de:"F5",a:"Alta"}]); saveCrit(); renderCrit(); toast("Alta registrada"); } });
 $("#e-jug").addEventListener("change",renderEvo);
-$("#e-form").addEventListener("submit",ev=>{ev.preventDefault(); const jid=$("#e-jug").value, p=players.find(x=>x.id===jid);
-  const num=id=>{const v=$(id).value.trim().replace(",","."); return v===""?"":+v;};
-  const r={jugadorId:jid,jugador:p?p.nom.replace(/^Ejemplo · /,""):"",lesion:p?p.les:state.les,fase:p?+p.ph:state.ph,fecha:$("#e-fecha").value||hoy(),dolor:num("#e-dolor"),dolor24:num("#e-dolor24"),rpe:num("#e-rpe"),min:num("#e-min"),nota:$("#e-nota").value.trim()};
-  if(r.dolor===""&&r.dolor24===""&&r.rpe===""){toast("Rellena al menos el dolor o el RPE");return;}
-  addSeg(r); ["#e-dolor","#e-dolor24","#e-rpe","#e-min","#e-nota"].forEach(s=>$(s).value=""); toast("Registro guardado");});
-$("#e-list").addEventListener("click",ev=>{const b=ev.target.closest("[data-segdel]"); if(!b) return; if(b.dataset.armed){delSeg(b.dataset.segdel);} else {b.dataset.armed="1"; b.textContent="Pulsa otra vez"; setTimeout(()=>{b.dataset.armed="";b.textContent="Borrar"},4000);} });
 $("#wk-ini").addEventListener("change",ev=>{WK.ini=ev.target.value; saveWK(); renderWeek();});
 $("#wk-sem").addEventListener("change",ev=>{WK.sem=+ev.target.value; saveWK(); renderWeek();});
 $("#wk-days").addEventListener("change",ev=>{const d=ev.target.dataset.wkd; if(!d) return; if(ev.target.value) WK.dias[d]=ev.target.value; else delete WK.dias[d]; saveWK(); renderWeek();});
