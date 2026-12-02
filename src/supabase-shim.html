@@ -1,0 +1,62 @@
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<style>
+#auth-gate{position:fixed;inset:0;z-index:100;background:var(--bg,#f4f6f5);display:flex;align-items:center;justify-content:center;padding:16px}
+#auth-gate .box{background:var(--surface,#fff);color:var(--ink,#15211b);border:1px solid var(--line,#d9e0db);border-radius:12px;padding:24px;width:min(400px,100%);font-family:system-ui,sans-serif}
+#auth-gate h1{margin:0 0 4px;font-size:24px}#auth-gate p{font-size:14px;line-height:1.5}
+#auth-gate input{width:100%;box-sizing:border-box;font:16px system-ui;padding:10px;border:1px solid var(--line,#d9e0db);border-radius:8px;margin:8px 0}
+#auth-gate button{width:100%;font:600 15px system-ui;padding:11px;border:0;border-radius:8px;background:#1d6f48;color:#fff;cursor:pointer}
+body.locked main,body.locked header nav{visibility:hidden}
+#auth-bar{font:13px system-ui;color:var(--muted,#5d6b63)}#auth-bar button{font:inherit;background:none;border:0;color:inherit;text-decoration:underline;cursor:pointer}
+</style>
+<script>
+(function(){
+  const SB_URL="https://rlhudapzfezunrbyfxnk.supabase.co", SB_KEY="sb_publishable_fW8wQOYPOraskQu3I_qjfQ_xkAIys9O";
+  const sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,detectSessionInUrl:true}});
+  window.__sb=sb;
+  let resolveUser; const userReady=new Promise(r=>resolveUser=r);
+  function gate(show,msg){
+    let g=document.getElementById("auth-gate");
+    if(!show){ if(g) g.remove(); document.body.classList.remove("locked"); return; }
+    document.body.classList.add("locked");
+    if(!g){ g=document.createElement("div"); g.id="auth-gate";
+      g.innerHTML=`<form class="box"><h1>READAPT.APP</h1><p>Entra con tu correo. Te llega un enlace para abrir la app, sin contraseña.</p><label for="ag-mail">Correo</label><input id="ag-mail" type="email" required autocomplete="email"><button type="submit">Enviarme el enlace</button><p id="ag-msg" role="status"></p></form>`;
+      document.body.appendChild(g);
+      g.querySelector("form").addEventListener("submit",async ev=>{ev.preventDefault(); const m=g.querySelector("#ag-msg"); m.textContent="Enviando…";
+        const {error}=await sb.auth.signInWithOtp({email:g.querySelector("#ag-mail").value.trim(),options:{emailRedirectTo:location.origin+location.pathname,shouldCreateUser:true}});
+        m.textContent=error?("No se pudo enviar: "+error.message):"Revisa tu correo y abre el enlace en este dispositivo."; }); }
+    if(msg) g.querySelector("#ag-msg").textContent=msg;
+  }
+  document.addEventListener("DOMContentLoaded",()=>{ document.body.classList.add("locked"); });
+  sb.auth.getSession().then(({data})=>{ if(data.session){ resolveUser(data.session.user); } else { if(document.body) gate(true); else document.addEventListener("DOMContentLoaded",()=>gate(true)); } });
+  sb.auth.onAuthStateChange((ev,session)=>{ if(session&&session.user){ gate(false); resolveUser(session.user); addBar(session.user); } if(ev==="SIGNED_OUT"){ location.reload(); } });
+  userReady.then(u=>{ const go=()=>{gate(false); addBar(u);}; if(document.body) go(); else document.addEventListener("DOMContentLoaded",go); });
+  function addBar(u){ if(document.getElementById("auth-bar")) return; const t=document.querySelector("header .top"); if(!t) return;
+    const s=document.createElement("span"); s.id="auth-bar"; s.innerHTML=`${u.email} · <button type="button">Salir</button>`; t.appendChild(s);
+    s.querySelector("button").addEventListener("click",async()=>{ Object.keys(localStorage).filter(k=>k.startsWith("cdg-readapt")).forEach(k=>localStorage.removeItem(k)); await sb.auth.signOut(); }); }
+
+  // ---- base de datos: misma interfaz que usaba la app (colecciones y documentos) sobre la tabla docs
+  const err=e=>{ const x=new Error(e&&e.message||"error"); x.code="unavailable"; return x; };
+  async function fetchAll(col){ let out=[],from=0; for(;;){ const {data,error}=await sb.from("docs").select("id,data").eq("coleccion",col).range(from,from+999); if(error) throw err(error); out=out.concat(data); if(data.length<1000) break; from+=1000; } return out; }
+  const subs={}; let channel=null;
+  function ensureChannel(){ if(channel) return; channel=sb.channel("docs").on("postgres_changes",{event:"*",schema:"public",table:"docs"},p=>{ const c=(p.new&&p.new.coleccion)||(p.old&&p.old.coleccion); (subs[c]||[]).forEach(f=>f()); (subs["*"]||[]).forEach(f=>f()); }).subscribe(); }
+  function collection(name){ const q={ord:null,lim:null};
+    const api={
+      doc:id=>({ set:async body=>{ const {error}=await sb.from("docs").upsert({coleccion:name,id:String(id),data:body,updated_at:new Date().toISOString()},{onConflict:"owner,coleccion,id"}); if(error) throw err(error); },
+                 delete:async()=>{ const {error}=await sb.from("docs").delete().eq("coleccion",name).eq("id",String(id)); if(error) throw err(error); } }),
+      orderBy(f,dir){ q.ord=[f,dir]; return api; }, limit(n){ q.lim=n; return api; },
+      onSnapshot(cb,onErr){ let alive=true, t=null;
+        const run=async()=>{ try{ let rows=await fetchAll(name);
+            if(q.ord){ const [f,d]=q.ord; rows.sort((a,b)=>String(a.data[f]??"").localeCompare(String(b.data[f]??""))*(d==="desc"?-1:1)); }
+            if(q.lim) rows=rows.slice(0,q.lim);
+            if(alive) cb({docs:rows.map(r=>({id:r.id,data:()=>r.data})),metadata:{fromCache:false}}); }catch(e){ if(onErr) onErr(e); } };
+        const later=()=>{ clearTimeout(t); t=setTimeout(run,400); };
+        (subs[name]=subs[name]||[]).push(later); ensureChannel(); run();
+        return ()=>{ alive=false; subs[name]=(subs[name]||[]).filter(f=>f!==later); }; } };
+    return api; }
+
+  // ---- descargas: descarga normal del navegador
+  const downloads={ save:async({filename,data})=>{ const url=URL.createObjectURL(data); const a=document.createElement("a"); a.href=url; a.download=filename; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),4000); } };
+
+  window.claude={ use:async n=>{ if(n==="downloads") return downloads; if(n==="db"){ await userReady; return {collection}; } return null; } };
+})();
+</script>
