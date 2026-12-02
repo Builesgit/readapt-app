@@ -260,6 +260,8 @@ main{min-width:0;max-width:min(1240px,100%)}
 #add-form textarea{width:100%;box-sizing:border-box;font:inherit;padding:6px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
 .chip.added{background:var(--accent-soft);color:var(--accent);border-color:transparent}
 .hidden{display:none!important}
+:root{--ok:#1d6f48;--ok-soft:#dcefe3}
+:root[data-theme="dark"]{--ok:#6fd09d;--ok-soft:#173a2a}
 .pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
 .pcard{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--pc,var(--line));border-radius:12px;padding:14px;display:grid;gap:10px;align-content:start;min-width:0}
 .pcard h3{margin:0;font:700 21px var(--display);letter-spacing:.2px}
@@ -547,6 +549,7 @@ main{min-width:0;max-width:min(1240px,100%)}
       <div class="pick" id="lx-plus"><button type="button" data-plus="2">+2 sem</button><button type="button" data-plus="3">+3 sem</button><button type="button" data-plus="4">+4 sem</button><button type="button" data-plus="6">+6 sem</button><button type="button" data-plus="8">+8 sem</button><button type="button" data-plus="12">+12 sem</button></div>
       <div class="daypick"><input type="date" id="lx-alta" aria-label="Fecha prevista de alta"><span class="pf-sub" id="lx-alta-txt"></span></div>
       <div class="ref" id="lx-ref"></div></fieldset>
+    <div class="q hidden" id="lx-altareal-row"><label for="lx-altareal" style="margin:0">Alta deportiva (fecha real)<input type="date" id="lx-altareal"></label></div>
     <details class="q"><summary class="ql" style="cursor:pointer">Notas (opcional)</summary><textarea id="lx-nota" rows="3"></textarea></details>
     <div class="sheet-foot"><button class="big-btn ghost" type="button" id="lx-cancel">Cancelar</button><button class="big-btn" type="submit">Guardar</button></div>
   </form>
@@ -1345,11 +1348,11 @@ function renderChips(jid){
 $("#e-chips").addEventListener("click",ev=>{ const b=ev.target.closest("[data-ej]"); if(!b) return; $("#e-jug").value=b.dataset.ej; dl.loadedFor=null; renderEvo(); });
 function phaseSegments(p){
   const lx=p.lx||{}; if(!lx.fecha) return null;
-  const c=CRITS[p.id+"|"+p.les]||{cambios:[]}; const today=hoyL();
-  const ch=(c.cambios||[]).filter(m=>m.f>=lx.fecha).slice().sort((a,b)=>a.f.localeCompare(b.f));
+  const c=CRITS[p.id+"|"+p.les]||{cambios:[]}; const today=lx.altaReal||hoyL();
+  const ch=(c.cambios||[]).filter(m=>m.f>=lx.fecha&&m.f<=today&&m.a!=="Alta").slice().sort((a,b)=>a.f.localeCompare(b.f));
   const segs=[]; let start=lx.fecha, cur=ch.length?ch[0].de:PH[+p.ph].k;
   ch.forEach(m=>{ segs.push({k:m.de,d:Math.max(0,daysBetween(start,m.f))}); start=m.f; cur=m.a; });
-  if(cur!=="Alta") segs.push({k:cur,d:Math.max(0,daysBetween(start,today)),now:true});
+  if(cur!=="Alta") segs.push({k:cur,d:Math.max(0,daysBetween(start,today)),now:!lx.altaReal});
   return segs;
 }
 function renderProfile(p){
@@ -1358,6 +1361,12 @@ function renderProfile(p){
   const nom=p.nom.replace(/^Ejemplo · /,""), lesN=LES.find(l=>l.k===p.les).n, lx=p.lx||{}, today=hoyL();
   const head=`<div class="pf-top"><div><h3>${esc(nom)}</h3><div class="pf-sub">${esc(lesN)}${lx.lado&&lx.lado!=="na"?" · "+lbl(LX_LADO,lx.lado).toLowerCase():""} · <span class="chip ph" style="background:${phColor(+p.ph)}">${PH[+p.ph].k}</span> ${esc(PH[+p.ph].t)}</div></div><button class="btn" type="button" id="pf-edit">${lx.fecha?"Editar":"Rellenar"}</button></div>`;
   if(!lx.fecha){ box.innerHTML=head+`<div class="pf-empty" style="margin-top:12px"><p>Todavía no hay datos de la lesión. Con la fecha de la lesión y el alta prevista verás los días que lleva y cuánto falta.</p><button class="big-btn" type="button" data-pf="edit">Rellenar datos de la lesión</button></div>`; return; }
+  if(lx.altaReal){ const baja=daysBetween(lx.fecha,lx.altaReal), dif=lx.alta?daysBetween(lx.alta,lx.altaReal):null, segs=phaseSegments(p)||[], tot=Math.max(1,segs.reduce((a,b)=>a+b.d,0));
+    const fA=new Date(lx.altaReal+"T12:00:00").toLocaleDateString("es-ES");
+    box.innerHTML=head.replace('</h3>',' <span class="chip" style="background:var(--ok-soft);color:var(--ok);font-weight:700;font-family:var(--body);font-size:13px;vertical-align:middle">De alta</span></h3>')+`<div class="pf-kpis"><div class="pf-kpi"><b>${baja}</b><span>días de baja</span></div><div class="pf-kpi"><b>${fA.slice(0,-5)}</b><span>alta deportiva</span></div>${dif==null?`<div class="pf-kpi"><b>—</b><span>sin alta prevista</span></div>`:dif>0?`<div class="pf-kpi late"><b>+${dif}</b><span>días sobre lo previsto</span></div>`:`<div class="pf-kpi"><b>${dif===0?"0":dif}</b><span>${dif===0?"justo lo previsto":"días antes de lo previsto"}</span></div>`}</div>
+      <div class="tl" role="img" aria-label="Días en cada fase hasta el alta">${segs.map(g=>{ const i=PH.findIndex(x=>x.k===g.k); return `<i style="width:${g.d/tot*100}%;background:${phColor(i<0?0:i)}" title="${g.k}: ${g.d} días"></i>`; }).join("")}</div><div class="tl-legend">${segs.map(g=>{ const i=PH.findIndex(x=>x.k===g.k); return `<span><i style="background:${phColor(i<0?0:i)}"></i>${g.k} · ${g.d} d</span>`; }).join("")}</div>
+      <p class="pf-sub" style="margin-top:10px">Alta deportiva el ${fA}. Los registros siguen disponibles abajo para el seguimiento tras el alta.</p>
+      <div class="pc-act" style="margin-top:10px"><button class="btn" style="flex:none" type="button" data-pf="unalta">Deshacer el alta</button></div>`; return; }
   const dia=daysBetween(lx.fecha,today), alta=lx.alta||"", falta=alta?daysBetween(today,alta):null, total=alta?Math.max(1,daysBetween(lx.fecha,alta)):null;
   const segs=phaseSegments(p)||[]; const used=segs.reduce((a,b)=>a+b.d,0); const scale=Math.max(total||0,used,1);
   const bar=segs.map(g=>{ const i=PH.findIndex(x=>x.k===g.k); return `<i style="width:${g.d/scale*100}%;background:${phColor(i<0?0:i)}" title="${g.k}: ${g.d} días"></i>`; }).join("")+(total&&total>used?`<i class="rest" style="width:${(total-used)/scale*100}%" title="Hasta el alta prevista"></i>`:"");
@@ -1366,9 +1375,19 @@ function renderProfile(p){
   const facts=[["Lesión",new Date(lx.fecha+"T12:00:00").toLocaleDateString("es-ES")],["Mecanismo",lbl(LX_MEC,lx.mec)],["Grado",[lbl(LX_GRADO,lx.grado),lx.diag].filter(Boolean).join(" · ")],["Imagen",[lbl(LX_IMG,lx.img),lx.imgf?new Date(lx.imgf+"T12:00:00").toLocaleDateString("es-ES"):""].filter(Boolean).join(" · ")],["Alta prevista",alta?new Date(alta+"T12:00:00").toLocaleDateString("es-ES"):""]].filter(f=>f[1]);
   box.innerHTML=head+`<div class="pf-kpis"><div class="pf-kpi"><b>${dia}</b><span>días desde la lesión</span></div><div class="pf-kpi"><b>${PH[+p.ph].k}</b><span>fase actual</span></div>${kAlta}</div>
     <div class="tl" role="img" aria-label="Días en cada fase desde la lesión">${bar}</div><div class="tl-legend">${leg}</div>
-    <dl class="pf-facts">${facts.map(f=>`<div><dt>${f[0]}</dt><dd>${esc(f[1])}</dd></div>`).join("")}</dl>${lx.nota?`<p class="pf-sub" style="margin-top:8px">${esc(lx.nota)}</p>`:""}`;
+    <dl class="pf-facts">${facts.map(f=>`<div><dt>${f[0]}</dt><dd>${esc(f[1])}</dd></div>`).join("")}</dl>${lx.nota?`<p class="pf-sub" style="margin-top:8px">${esc(lx.nota)}</p>`:""}
+    <div class="pc-act" style="margin-top:12px"><button class="btn primary" style="flex:none" type="button" data-pf="alta">Dar el alta deportiva</button></div>`;
 }
-$("#pf-card").addEventListener("click",ev=>{ if(ev.target.closest("#pf-edit,[data-pf=edit]")) openLx(); });
+function critF5(p){ const c=CRITS[p.id+"|"+p.les]; const it=critItems(p.les,5); const v=(c&&c.fases&&c.fases[5]&&c.fases[5].items)||{}; let ok=0; it.forEach((x,i)=>{ if(itemOk(x,v[i])) ok++; }); return {ok,n:it.length}; }
+function giveAlta(p,fecha){ p.lx=Object.assign({},p.lx||{},{altaReal:fecha}); if(!p.lx.fecha) p.lx.fecha=fecha; savePlayers(); persistPlayer(p);
+  const k=p.id+"|"+p.les; const d=CRITS[k]=CRITS[k]||{fases:{},hist:{},cambios:[]}; if(!(d.cambios||[]).some(m=>m.a==="Alta")){ d.alta=new Date().toISOString(); d.cambios=(d.cambios||[]).concat([{f:fecha,de:PH[+p.ph].k,a:"Alta"}]); d.t=Date.now(); try{localStorage.setItem("cdg-readapt-crit",JSON.stringify(CRITS))}catch(e){} if(typeof dbPutC==="function") dbPutC(k,d); } }
+function undoAlta(p){ if(!p.lx) return; delete p.lx.altaReal; savePlayers(); persistPlayer(p);
+  const k=p.id+"|"+p.les, d=CRITS[k]; if(d){ d.cambios=(d.cambios||[]).filter(m=>m.a!=="Alta"); delete d.alta; d.t=Date.now(); try{localStorage.setItem("cdg-readapt-crit",JSON.stringify(CRITS))}catch(e){} if(typeof dbPutC==="function") dbPutC(k,d); } }
+$("#pf-card").addEventListener("click",ev=>{ if(ev.target.closest("#pf-edit,[data-pf=edit]")){ openLx(); return; }
+  const p=players.find(x=>x.id===evJid()); if(!p) return; const nom=p.nom.replace(/^Ejemplo · /,"");
+  if(ev.target.closest("[data-pf=alta]")){ let cr=""; try{ const c=critF5(p); cr=+p.ph<5?` Está en ${PH[+p.ph].k}, todavía no en F5.`:(c.ok<c.n?` Cumple ${c.ok} de ${c.n} criterios de alta de F5.`:" Cumple todos los criterios de alta de F5."); }catch(e){}
+    confirmBox("¿Dar el alta deportiva a "+nom+"?","Se registra hoy ("+new Date().toLocaleDateString("es-ES")+") como su alta. Podrás cambiar la fecha en Editar o deshacerla."+cr,"Dar el alta",()=>{ giveAlta(p,hoyL()); renderEvo(); toast(nom+" de alta"); }); return; }
+  if(ev.target.closest("[data-pf=unalta]")){ confirmBox("¿Deshacer el alta de "+nom+"?","Vuelve a estar en readaptación en "+PH[+p.ph].k+".","Deshacer",()=>{ undoAlta(p); renderEvo(); toast("Alta deshecha"); }); } });
 
 // ----- hoja de datos de la lesión
 const lxs={};
@@ -1379,7 +1398,7 @@ function lxPaint(){ fillPick('[data-lx="lado"]',LX_LADO,"lado"); fillPick('[data
 let lxOpener=null;
 function openLx(){ const p=players.find(x=>x.id===evJid()); if(!p) return; const lx=p.lx||{};
   Object.keys(lxs).forEach(k=>delete lxs[k]); Object.assign(lxs,{lado:lx.lado||"",mec:lx.mec||"",grado:lx.grado||"",img:lx.img||""});
-  $("#lx-fecha").value=lx.fecha||""; $("#lx-diag").value=lx.diag||""; $("#lx-imgf").value=lx.imgf||""; $("#lx-alta").value=lx.alta||""; $("#lx-nota").value=lx.nota||"";
+  $("#lx-fecha").value=lx.fecha||""; $("#lx-diag").value=lx.diag||""; $("#lx-imgf").value=lx.imgf||""; $("#lx-alta").value=lx.alta||""; $("#lx-nota").value=lx.nota||""; $("#lx-altareal").value=lx.altaReal||""; $("#lx-altareal-row").classList.toggle("hidden",!lx.altaReal);
   $("#lx-who").textContent=p.nom.replace(/^Ejemplo · /,"")+" · "+LES.find(l=>l.k===p.les).n;
   const L=LES.find(l=>l.k===p.les); $("#lx-ref").innerHTML=L&&L.plazo?`<strong>Referencia de plazos:</strong> ${esc(L.plazo)}`:""; $("#lx-ref").classList.toggle("hidden",!(L&&L.plazo));
   lxPaint(); lxOpener=document.activeElement; $("#lx-ov").classList.remove("hidden"); setTimeout(()=>$("#lx-fecha").focus(),30); }
@@ -1399,6 +1418,7 @@ $("#lx-form").addEventListener("submit",ev=>{ ev.preventDefault(); const p=playe
   const lx={fecha:f}; if(lxs.lado) lx.lado=lxs.lado; if(lxs.mec) lx.mec=lxs.mec; if(lxs.grado) lx.grado=lxs.grado; if(lxs.img) lx.img=lxs.img;
   const diag=$("#lx-diag").value.trim(), imgf=$("#lx-imgf").value, nota=$("#lx-nota").value.trim();
   if(diag) lx.diag=diag; if(imgf&&lxs.img&&lxs.img!=="no") lx.imgf=imgf; if(a) lx.alta=a; if(nota) lx.nota=nota;
+  const ar=$("#lx-altareal").value; if(p.lx&&p.lx.altaReal){ if(ar&&ar<f){ toast("El alta es anterior a la lesión"); return; } lx.altaReal=ar||p.lx.altaReal; }
   p.lx=lx; savePlayers(); persistPlayer(p); closeLx(); renderEvo(); toast("Datos de la lesión guardados"); });
 
 // ----- registro diario con botones
@@ -1457,6 +1477,7 @@ paintThemeBtn();
 // ===================== PORTADA: JUGADORES =====================
 function playerStatus(p){
   const today=hoyL(), lx=p.lx||{}, out={alerts:[]};
+  if(lx.altaReal){ out.alta=lx.altaReal; out.baja=lx.fecha?daysBetween(lx.fecha,lx.altaReal):null; out.peso=-1; out.seg=null; out.ses=null; return out; }
   out.dia=lx.fecha?daysBetween(lx.fecha,today):null; out.falta=lx.alta?daysBetween(today,lx.alta):null;
   const seg=SEG.filter(s=>(s.jugadorId||"")===p.id).sort((a,b)=>String(b.fecha).localeCompare(String(a.fecha)));
   const ses=SES.filter(s=>s.origen==="realizada"&&(s.jugadorId||"")===p.id).sort((a,b)=>b.fecha.localeCompare(a.fecha));
@@ -1483,6 +1504,9 @@ function renderPCards(){
   if(!players.length){ box.innerHTML=`<div class="pcard" style="grid-column:1/-1"><h3>Empieza por tu primer jugador</h3><p class="pc-last">Con su lesión y su fase, la app te prepara el plan de cada sesión y sigue su evolución.</p><div class="pc-act"><button class="btn primary" type="button" data-pnew>Añadir jugador</button></div></div>`; return; }
   box.innerHTML=st.map(({p,s})=>{ const nom=p.nom.replace(/^Ejemplo · /,""), L=LES.find(l=>l.k===p.les), lx=p.lx||{};
     const lado=lx.lado&&lx.lado!=="na"?" · "+lbl(LX_LADO,lx.lado).toLowerCase():"";
+    if(s.alta){ return `<article class="pcard" style="--pc:var(--ok);opacity:.92"><div class="pc-top"><div><h3>${esc(nom)}</h3><div class="pf-sub">${esc(L?L.n:"")}${esc(lado)} · ${esc(POS[p.pos].n)}</div></div><span class="chip" style="background:var(--ok-soft);color:var(--ok);font-weight:700">De alta</span></div>
+      <div class="pc-last">Alta deportiva el ${new Date(s.alta+"T12:00:00").toLocaleDateString("es-ES")}${s.baja!=null?` · ${s.baja} días de baja`:""}</div>
+      <div class="pc-act"><button class="btn" type="button" data-pgo="evolucion" data-pid="${p.id}">Evolución</button><button class="btn" type="button" data-pgo="historial" data-pid="${p.id}">Historial</button></div></article>`; }
     const nums=`<div class="pc-nums"><div><b>${s.dia!=null?s.dia:"—"}</b><span>días de lesión</span></div><div><b>${PH[+p.ph].k}</b><span>${esc(PH[+p.ph].t)}</span></div>${s.falta==null?`<div><b>—</b><span>sin alta prevista</span></div>`:s.falta>=0?`<div><b>${s.falta}</b><span>días hasta el alta</span></div>`:`<div class="late"><b>+${-s.falta}</b><span>días de retraso</span></div>`}</div>`;
     const lastBits=[]; if(s.seg){ const r=s.seg; const v=[]; if(r.dolor!==""&&r.dolor!=null) v.push("dolor "+r.dolor+"/10"); if(r.rpe!==""&&r.rpe!=null) v.push("RPE "+r.rpe); lastBits.push(`Registro: ${fmtDia(r.fecha).toLowerCase()}${v.length?" · "+v.join(" · "):""}`); }
     if(s.ses) lastBits.push(`Sesión hecha: ${new Date(s.ses.fecha).toLocaleDateString("es-ES")} · ${s.ses.hechos}/${s.ses.total}`);
@@ -1632,7 +1656,7 @@ $("#crit").addEventListener("input",ev=>{const t=ev.target; if(t.dataset.critv!=
 $("#crit").addEventListener("click",ev=>{ if(ev.target.id!=="crit-pass"||ev.target.disabled) return; const d=critDoc();
   if(state.ph<5){ d.fases[state.ph]=d.fases[state.ph]||{items:{}}; d.fases[state.ph].pasada=new Date().toISOString(); d.cambios=(d.cambios||[]).concat([{f:hoy(),de:PH[state.ph].k,a:PH[state.ph+1].k}]);
     state.ph++; state.swap={}; saveCrit(); syncPlayer(); render(); toast("Ahora en "+PH[state.ph].k); }
-  else { d.alta=new Date().toISOString(); d.cambios=(d.cambios||[]).concat([{f:hoy(),de:"F5",a:"Alta"}]); saveCrit(); renderCrit(); toast("Alta registrada"); } });
+  else { d.alta=new Date().toISOString(); d.cambios=(d.cambios||[]).concat([{f:hoy(),de:"F5",a:"Alta"}]); saveCrit(); const pj=players.find(x=>x.id===state.jug); if(pj){ pj.lx=Object.assign({},pj.lx||{},{altaReal:hoyL()}); if(!pj.lx.fecha) pj.lx.fecha=hoyL(); savePlayers(); persistPlayer(pj); } renderCrit(); toast("Alta registrada"); } });
 $("#e-jug").addEventListener("change",renderEvo);
 $("#wk-ini").addEventListener("change",ev=>{WK.ini=ev.target.value; saveWK(); renderWeek();});
 $("#wk-sem").addEventListener("change",ev=>{WK.sem=+ev.target.value; saveWK(); renderWeek();});
