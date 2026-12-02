@@ -171,6 +171,20 @@ details.fi dl{margin-top:6px}
 .dose label{font-size:10.5px}
 .dose input{width:100%;font:14px var(--body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:6px 7px}
 .dose .dose-reset{grid-column:1/-1;justify-self:start;font-family:var(--body)}
+.dose-line{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--bg);border-radius:8px;padding:8px 10px}
+.dose-line .dl-txt{font:600 14px var(--body);color:var(--ink);flex:1 1 160px;min-width:0}
+.dose-open{grid-template-columns:1fr;background:var(--bg);border-radius:8px;padding:10px}
+.dose-open input{background:var(--surface)}
+.dose-act{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.more-ex{grid-column:1/-1;border:1px dashed var(--line);border-radius:10px;padding:10px 12px;background:var(--surface)}
+.more-ex>summary{cursor:pointer;font:600 15px var(--body);color:var(--ink)}
+.more-ex>summary span{font-weight:500;color:var(--muted);font-size:13px}
+.mini-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px;margin-top:10px}
+.mini{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--bg);font-size:14px;min-width:0;text-transform:none;letter-spacing:0;color:var(--ink);font-weight:500;cursor:pointer}
+.mini input{width:18px;height:18px;accent-color:var(--accent);flex:none;margin:0}
+.mini .mn{flex:1;min-width:0}
+.mini .id{flex:none}
+.mini.lockd{opacity:.55;cursor:default}
 .pv-dose{font:600 14px var(--body);color:var(--accent);margin-top:4px}
 .hlist{display:grid;gap:8px}
 .hrow{border:1px solid var(--line);border-left:4px solid var(--pc,var(--line));border-radius:10px;padding:10px 12px;background:var(--bg);display:grid;gap:6px}
@@ -239,6 +253,23 @@ main{min-width:0;max-width:min(1240px,100%)}
 #add-form textarea{width:100%;box-sizing:border-box;font:inherit;padding:6px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
 .chip.added{background:var(--accent-soft);color:var(--accent);border-color:transparent}
 .hidden{display:none!important}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.pcard{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--pc,var(--line));border-radius:12px;padding:14px;display:grid;gap:10px;align-content:start;min-width:0}
+.pcard h3{margin:0;font:700 21px var(--display);letter-spacing:.2px}
+.pc-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.pc-nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.pc-nums div{background:var(--bg);border-radius:8px;padding:6px 8px;min-width:0}
+.pc-nums b{display:block;font:700 20px/1.1 var(--display)}
+.pc-nums span{font-size:11.5px;color:var(--muted)}
+.pc-nums .late b{color:var(--crit)}
+.pc-last{font-size:13.5px;color:var(--muted)}
+.pc-alerts{display:flex;flex-wrap:wrap;gap:6px}
+.pc-alert{font-size:12.5px;font-weight:600;border-radius:999px;padding:3px 10px;background:var(--crit-soft);color:var(--crit)}
+.pc-alert.w{background:var(--warn-soft);color:var(--warn)}
+.pc-alert.n{background:var(--bg);color:var(--muted);font-weight:500}
+.pc-act{display:flex;gap:6px;flex-wrap:wrap}
+.pc-act .btn{flex:1 1 auto}
+.psum{cursor:pointer;font:600 15px var(--body)}
 /* ===== Perfil del jugador (Evolución) ===== */
 .ev-wrap{display:grid;gap:12px;min-width:0}
 .jchips{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
@@ -318,9 +349,9 @@ main{min-width:0;max-width:min(1240px,100%)}
 <header>
   <div class="top"><h1><svg class="logo" viewBox="0 0 100 100" aria-hidden="true"><path d="M16 80V22H33A13 13 0 0 1 33 48H16M30 48L44 80" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M52 80L67 22L82 80M58 62H76" fill="none" stroke="var(--hdr-acc)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>READAPT<span>.APP</span></h1><div class="hdr-r"><span class="ver">Prototipo v0.1 · datos del documento de readaptación</span><button class="theme-btn" id="theme-btn" type="button" aria-label="Cambiar a modo oscuro" title="Modo oscuro"></button></div></div>
   <nav role="tablist" aria-label="Secciones">
-    <button role="tab" id="tab-plan" aria-selected="true" data-view="plan">Plan de sesión</button>
+    <button role="tab" id="tab-jug" aria-selected="true" data-view="jugadores">Jugadores</button>
+    <button role="tab" id="tab-plan" aria-selected="false" data-view="plan">Plan de sesión</button>
     <button role="tab" id="tab-vj" aria-selected="false" data-view="vistajugador">Vista jugador</button>
-    <button role="tab" id="tab-jug" aria-selected="false" data-view="jugadores">Jugadores</button>
     <button role="tab" id="tab-cat" aria-selected="false" data-view="catalogo">Catálogo</button>
     <button role="tab" id="tab-evo" aria-selected="false" data-view="evolucion">Evolución</button>
     <button role="tab" id="tab-his" aria-selected="false" data-view="historial">Historial</button>
@@ -381,9 +412,10 @@ main{min-width:0;max-width:min(1240px,100%)}
 
 <!-- JUGADORES -->
 <section id="v-jugadores" class="view hidden" aria-labelledby="tab-jug">
-  <div class="panel">
-    <div class="sectionhead"><h2>Jugadores en readaptación</h2><span class="count">Se guarda solo en este navegador hasta conectar Supabase</span></div>
-    <form id="add-player" class="filters" style="align-items:end;margin-bottom:12px">
+  <div class="sectionhead"><h2>Jugadores</h2><div class="row"><span class="count" id="p-count"></span><button class="btn primary" type="button" id="p-new">+ Añadir jugador</button></div></div>
+  <div class="pgrid" id="p-cards"></div>
+  <details class="panel" id="p-add" style="margin-top:16px"><summary class="psum">Añadir jugador</summary>
+    <form id="add-player" class="filters" style="align-items:end;margin:12px 0 0">
       <label for="p-nom">Nombre<input type="text" id="p-nom" required placeholder="Nombre y apellido"></label>
       <label for="p-pos">Posición<select id="p-pos"></select></label>
       <label for="p-eta">Etapa<select id="p-eta"></select></label>
@@ -391,8 +423,10 @@ main{min-width:0;max-width:min(1240px,100%)}
       <label for="p-fase">Fase<select id="p-fase"></select></label>
       <button class="btn primary" type="submit">Añadir jugador</button>
     </form>
-    <div class="tablewrap"><table class="players"><thead><tr><th>Jugador</th><th>Posición</th><th>Etapa</th><th>Lesión</th><th>Fase</th><th></th></tr></thead><tbody id="p-body"></tbody></table></div>
-  </div>
+  </details>
+  <details class="panel" id="p-list" style="margin-top:12px"><summary class="psum">Lista completa (cambiar o quitar jugadores)</summary>
+    <div class="tablewrap" style="margin-top:12px"><table class="players"><thead><tr><th>Jugador</th><th>Posición</th><th>Etapa</th><th>Lesión</th><th>Fase</th><th></th></tr></thead><tbody id="p-body"></tbody></table></div>
+  </details>
 </section>
 
 <!-- CATALOGO -->
@@ -674,10 +708,14 @@ function render(){
   $("#ex-title").textContent=kids?"Juegos y FIFA 11+ Kids":"Ejercicios de la sesión";
   const sel=selectSent(); const tot=list.length+(kids?1:0), on=sel.list.filter(e=>e.f!=="TC").length+(sel.kids?1:0);
   $("#ex-count").innerHTML=`<span class="${on>10?"warn":""}">${on} de ${tot} marcados · recomendado 6-10 por sesión</span> <button class="btn" type="button" data-bulk="sug">Sugeridos</button> <button class="btn" type="button" data-bulk="all">Todos</button> <button class="btn" type="button" data-bulk="none">Ninguno</button>`;
-  const html=list.map(e=>card(e,eta)).join("");
+  const isOn=e=>!state.off[e.id]&&!isLocked(e);
+  const onL=list.filter(isOn), offL=list.filter(e=>!isOn(e));
+  const miniRow=e0=>{ const e=state.swap[e0.id]?byId[state.swap[e0.id]]:e0, lk=isLocked(e0);
+    return `<label class="mini${lk?" lockd":""}"${lk?` title="Desde ${esc(ETAPAS[ETI[e.min]][1].toLowerCase())}"`:""}><input type="checkbox" data-send="${e0.id}" ${lk?"disabled":""} aria-label="Añadir ${esc(e.n)} a la sesión"><span class="chip ph" style="background:${phColor(e.ph)}">${PH[e.ph].k}</span><span class="mn">${esc(e.n)}</span><span class="id">${e.id}</span></label>`; };
+  const html=onL.map(e=>card(e,eta)).join("")+(offL.length?`<details class="more-ex" id="more-ex"${UI.moreEx?" open":""}><summary>Otras opciones de esta fase (${offL.length}) <span>· marca para añadirlas a la sesión</span></summary><div class="mini-list">${offL.map(miniRow).join("")}</div></details>`:"");
   let kidsHtml="";
-  if(kids){kidsHtml=`<div class="card${state.off.KIDS?" off":""}" style="--pc:var(--accent)"><div class="head"><label class="send"><input type="checkbox" data-send="KIDS" ${state.off.KIDS?"":"checked"} aria-label="Enviar FIFA 11+ Kids"></label><span class="name">FIFA 11+ Kids</span><span class="chip" style="background:var(--accent-soft);color:var(--accent);border:0">Programa validado</span></div><p class="x">Calentamiento antes del entrenamiento. 7 ejercicios con 5 niveles cada uno; las lesiones bajaron un 48 % frente al grupo de control.</p><ol style="margin:0;padding-left:20px;font-size:14px">${KIDS.map(k=>`<li><span class="id">${k.id}</span> ${esc(k.n)}</li>`).join("")}</ol><p class="plano">Vídeos: enlazar los oficiales de FIFA.</p></div>`;}
-  $("#ex-list").innerHTML=(kids?`<div class="note" style="grid-column:1/-1">En ${esc(ETAPAS[eta][1].toLowerCase())}, la readaptación la dirige el médico; aquí se proponen juegos de prevención y coordinación.</div>`:"")+(kids&&(state.extra||[]).some(id=>byId[id]&&isFieldItem(byId[id]))?`<div class="note" style="grid-column:1/-1">Hay tareas de campo añadidas que no se envían: esta etapa no las recibe.</div>`:"")+kidsHtml+(html||`<p class="empty">No hay ejercicios del catálogo para esta lesión en esta fase. Prueba con la fase anterior o revisa la ficha.</p>`);
+  if(kids){kidsHtml=`<div class="card${state.off.KIDS?" off":""}" style="--pc:var(--accent)"><div class="head"><label class="send"><input type="checkbox" data-send="KIDS" ${state.off.KIDS?"":"checked"} aria-label="Enviar FIFA 11+ Kids"></label><span class="name">FIFA 11+ Kids</span><span class="chip" style="background:var(--accent-soft);color:var(--accent);border:0">Programa validado</span></div><p class="x">Calentamiento antes del entrenamiento. 7 ejercicios con 5 niveles cada uno; las lesiones bajaron un 48 % frente al grupo de control.</p><ol style="margin:0;padding-left:20px;font-size:14px">${KIDS.map(k=>`<li><span class="id">${k.id}</span> ${esc(k.n)}</li>`).join("")}</ol></div>`;}
+  $("#ex-list").innerHTML=(kids?`<div class="note" style="grid-column:1/-1">En ${esc(ETAPAS[eta][1].toLowerCase())}, la readaptación la dirige el médico; aquí se proponen juegos de prevención y coordinación.</div>`:"")+(kids&&(state.extra||[]).some(id=>byId[id]&&isFieldItem(byId[id]))?`<div class="note" style="grid-column:1/-1">Hay tareas de campo añadidas que no se envían: esta etapa no las recibe.</div>`:"")+kidsHtml+(list.length?(onL.length?"":`<p class="empty" style="grid-column:1/-1">Ningún ejercicio marcado para esta sesión. Pulsa "Sugeridos" o marca alguno de la lista de abajo.</p>`)+html:`<p class="empty">No hay ejercicios del catálogo para esta lesión en esta fase. Prueba con la fase anterior o revisa la ficha.</p>`);
   renderTC(); renderCrit(); renderWeek(); renderNext();
   const tasks=pos.t.map(id=>byId[id]).filter(Boolean);
   $("#pos-block").innerHTML=`<div class="panel"><div class="kicker">Puesto</div><h3>${esc(pos.n)}</h3><dl><dt>Acciones que hay que reconstruir</dt><dd>${esc(pos.a)}</dd><dt>Lesiones a vigilar</dt><dd>${esc(pos.v)}</dd><dt>Peor escenario (F4–F5)</dt><dd>${esc(pos.w)}</dd><dt>Tareas del puesto</dt><dd>${tasks.map(t=>`<span class="id">${t.id}</span> ${esc(t.n)}`).join(" · ")}</dd></dl></div>`;
@@ -696,14 +734,16 @@ function tcCard(e){
   ${e.pl?`<details class="fi"><summary>Explicación para el jugador</summary><ol class="tc-steps">${pl.map(s=>`<li>${esc(s)}</li>`).join("")}</ol></details>`:""}
   ${e.fi?`<details class="fi"><summary>Ficha técnica</summary><dl>${Object.entries(e.fi).map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl></details>`:""}
   ${isExtra?`<button type="button" class="lnk" data-unextra="${e.id}">Quitar del plan</button>`:""}
-  <div class="dose"><label for="ds-${e.id}">Series<input type="text" id="ds-${e.id}" data-dose="s" data-id="${e.id}" value="${esc(d.s)}"></label><label for="dr-${e.id}">Reps / tiempo<input type="text" id="dr-${e.id}" data-dose="r" data-id="${e.id}" value="${esc(d.r)}"></label><label for="dc-${e.id}">Intensidad<input type="text" id="dc-${e.id}" data-dose="c" data-id="${e.id}" value="${esc(d.c)}"></label><button type="button" class="lnk dose-reset" data-reset="${e.id}">Volver a la recomendación</button></div></article>`;
+  ${doseBlock(e,"Intensidad")}</article>`;
 }
 function renderTC(){
   const box=$("#tc-block"); if(!box) return;
   if(ETI[state.eta]<ETI.alevin){box.classList.add("hidden");return;} box.classList.remove("hidden");
   const list=selectTC(); const n=list.filter(t=>state.tcOn[t.id]).length;
   $("#tc-count").textContent=`${list.length} tareas · ${n} marcadas para enviar`;
-  $("#tc-list").innerHTML=list.length?list.map(tcCard).join(""):`<p class="empty">No hay tareas de campo para esta fase con este filtro. Las tareas de campo empiezan al final de F2 (trote) y sobre todo en F3–F5.</p>`;
+  const tOn=list.filter(t=>state.tcOn[t.id]), tOff=list.filter(t=>!state.tcOn[t.id]);
+  const tMini=t=>`<label class="mini"><input type="checkbox" data-tc="${t.id}" aria-label="Añadir ${esc(t.n)}"><span class="chip ph" style="background:${phColor(t.ph)}">${t.phMax!=null?phRange(t):PH[t.ph].k}</span><span class="mn">${esc(t.n)}</span><span class="id">${t.id}</span></label>`;
+  $("#tc-list").innerHTML=list.length?tOn.map(tcCard).join("")+(tOff.length?`<details class="more-ex" id="more-tc"${UI.moreTc?" open":""}><summary>${tOn.length?"Otras tareas de campo":"Tareas de campo disponibles"} (${tOff.length}) <span>· marca las que quieras enviar</span></summary><div class="mini-list">${tOff.map(tMini).join("")}</div></details>`:""):`<p class="empty">No hay tareas de campo para esta fase con este filtro. Las tareas de campo empiezan al final de F2 (trote) y sobre todo en F3–F5.</p>`;
 }
 function card(e0,eta){
   const cur=state.swap[e0.id]?byId[state.swap[e0.id]]:e0; const e=cur;
@@ -714,20 +754,23 @@ function card(e0,eta){
   if(locked) chips.push(`<span class="chip lock">Desde ${esc(ETAPAS[ETI[e.min]][1].toLowerCase())}</span>`);
   if((state.extra||[]).includes(e0.id)) chips.push(`<span class="chip added">Añadido</span><button type="button" class="lnk" data-unextra="${e0.id}">Quitar</button>`);
   if(e.f==="JUEGO") chips.push(`<span class="chip claude">Propuesta de Claude, sin validar</span>`);
-  if(e.nuevo) chips.push(`<span class="chip claude">Nuevo · revisar</span>`);
   const off=!!state.off[e0.id]||locked;
-  return `<article class="card${off?" off":""}" style="--pc:${phColor(e.ph)}"><div class="head"><label class="send"${locked?' title="No adecuado para esta etapa"':''}><input type="checkbox" data-send="${e0.id}" ${off?"":"checked"} ${locked?"disabled":""} aria-label="Enviar ${esc(e.n)} hoy"></label><span class="name">${esc(e.n)}</span><span class="id">${e.id}</span></div><div class="chips">${chips.join("")}</div>${e.x?`<p class="x">${esc(e.x)}</p>`:""}${e.fi?`<details class="fi"><summary>Ficha completa</summary><dl>${Object.entries(e.fi).map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl></details>`:""}<div class="dose"><label for="ds-${e.id}">Series<input type="text" id="ds-${e.id}" data-dose="s" data-id="${e.id}" value="${esc(getDose(e).s)}"></label><label for="dr-${e.id}">Reps / tiempo<input type="text" id="dr-${e.id}" data-dose="r" data-id="${e.id}" value="${esc(getDose(e).r)}"></label><label for="dc-${e.id}">Carga<input type="text" id="dc-${e.id}" data-dose="c" data-id="${e.id}" value="${esc(getDose(e).c)}"></label><button type="button" class="lnk dose-reset" data-reset="${e.id}">Volver a la recomendación</button></div>${matHtml(e)}${e.pl?`<span class="plano">Vídeo: ${esc(e.pl)} (pendiente de grabar)</span>`:""}<div class="lvl"><button type="button" data-root="${e0.id}" data-go="${e.r||""}" ${e.r?"":"disabled"} aria-label="Bajar a ${e.r||"sin regresión"}">↓ Regresión${e.r?" · "+e.r:""}</button><button type="button" data-root="${e0.id}" data-go="${e.p||""}" ${e.p?"":"disabled"} aria-label="Subir a ${e.p||"sin progresión"}">↑ Progresión${e.p?" · "+e.p:""}</button></div></article>`;
+  return `<article class="card${off?" off":""}" style="--pc:${phColor(e.ph)}"><div class="head"><label class="send"${locked?' title="No adecuado para esta etapa"':''}><input type="checkbox" data-send="${e0.id}" ${off?"":"checked"} ${locked?"disabled":""} aria-label="Enviar ${esc(e.n)} hoy"></label><span class="name">${esc(e.n)}</span><span class="id">${e.id}</span></div><div class="chips">${chips.join("")}</div>${e.x?`<p class="x">${esc(e.x)}</p>`:""}${e.fi?`<details class="fi"><summary>Ficha completa</summary><dl>${Object.entries(e.fi).map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl></details>`:""}${doseBlock(e)}${matHtml(e)}<div class="lvl"><button type="button" data-root="${e0.id}" data-go="${e.r||""}" ${e.r?"":"disabled"} aria-label="Bajar a ${e.r||"sin regresión"}">↓ Regresión${e.r?" · "+e.r:""}</button><button type="button" data-root="${e0.id}" data-go="${e.p||""}" ${e.p?"":"disabled"} aria-label="Subir a ${e.p||"sin progresión"}">↑ Progresión${e.p?" · "+e.p:""}</button></div></article>`;
 }
 $("#ex-list").addEventListener("change",ev=>{const t=ev.target; if(t.dataset&&t.dataset.send){ if(t.checked) state.on[t.dataset.send]=true; else delete state.on[t.dataset.send]; saveMarks(); render(); }});
 $("#ex-count").addEventListener("click",ev=>{const b=ev.target.closest("[data-bulk]"); if(!b) return; const {list,kids}=selectPlan(); if(b.dataset.bulk==="all"){ list.forEach(e=>state.on[e.id]=true); if(kids) state.on.KIDS=true; } else if(b.dataset.bulk==="none"){ state.on={}; } else { state.on=defaultOn(); } saveMarks(); render();});
 $("#tc-list").addEventListener("change",ev=>{const t=ev.target; if(t.dataset&&t.dataset.tc){ if(t.checked) state.tcOn[t.dataset.tc]=true; else delete state.tcOn[t.dataset.tc]; saveMarks(); renderTC(); render(); }});
 $("#tc-list").addEventListener("input",ev=>{const t=ev.target; if(t.dataset&&t.dataset.dose) setDose(t.dataset.id,t.dataset.dose,t.value);});
-$("#tc-list").addEventListener("click",ev=>{const rb=ev.target.closest("[data-reset]"); if(rb){delete DOSE[doseKey(rb.dataset.reset)]; saveDose(); renderTC();}});
+$("#tc-list").addEventListener("click",ev=>{const rb=ev.target.closest("[data-reset]"); if(rb){delete DOSE[doseKey(rb.dataset.reset)]; saveDose(); DOSE_OPEN.delete(rb.dataset.reset); renderTC();}});
 TC_TIPOS.forEach(k=>{const o=document.createElement("option");o.value=k;o.textContent=k;$("#f-tct").appendChild(o);});
 $("#f-mod").addEventListener("change",ev=>{state.mod=ev.target.value; renderTC();});
 $("#f-tct").addEventListener("change",ev=>{state.tct=ev.target.value; renderTC();});
 $("#ex-list").addEventListener("input",ev=>{const t=ev.target; if(t.dataset&&t.dataset.dose) setDose(t.dataset.id,t.dataset.dose,t.value);});
-$("#ex-list").addEventListener("click",ev=>{const rb=ev.target.closest("[data-reset]"); if(rb){delete DOSE[doseKey(rb.dataset.reset)]; saveDose(); render(); return;}const b=ev.target.closest("button[data-go]"); if(!b||!b.dataset.go)return; state.swap[b.dataset.root]=b.dataset.go; render();});
+document.addEventListener("input",ev=>{ const t=ev.target; if(!t.dataset||!t.dataset.dose) return; const e=byId[t.dataset.id]; const rb=t.closest(".dose-open")&&t.closest(".dose-open").querySelector("[data-reset]"); if(e&&rb) rb.classList.toggle("hidden",!doseChanged(e)); });
+document.addEventListener("click",ev=>{ const b=ev.target.closest("[data-dedit]"); if(!b) return; const id=b.dataset.dedit; if(DOSE_OPEN.has(id)) DOSE_OPEN.delete(id); else DOSE_OPEN.add(id);
+  if(b.closest("#tc-list")) renderTC(); else render(); const f=document.getElementById("ds-"+id); if(DOSE_OPEN.has(id)&&f) f.focus(); });
+document.addEventListener("toggle",ev=>{ if(ev.target.id==="more-ex") UI.moreEx=ev.target.open; if(ev.target.id==="more-tc") UI.moreTc=ev.target.open; },true);
+$("#ex-list").addEventListener("click",ev=>{const rb=ev.target.closest("[data-reset]"); if(rb){delete DOSE[doseKey(rb.dataset.reset)]; saveDose(); DOSE_OPEN.delete(rb.dataset.reset); render(); return;}const b=ev.target.closest("button[data-go]"); if(!b||!b.dataset.go)return; state.swap[b.dataset.root]=b.dataset.go; render();});
 $("#phases").addEventListener("click",ev=>{const b=ev.target.closest("button[data-ph]"); if(!b)return; state.ph=+b.dataset.ph; state.swap={};state.off={}; syncPlayer(); render();});
 ["les","pos","eta"].forEach(k=>$("#f-"+k).addEventListener("change",ev=>{state[k]=ev.target.value; state.swap={};state.off={}; syncPlayer(); render();}));
 $("#f-prev").addEventListener("change",ev=>{state.prev=ev.target.checked; render();});
@@ -746,7 +789,7 @@ $("#copy-plan").addEventListener("click",async()=>{
 let pendingDelP="";
 function renderPlayers(){
   $("#p-body").innerHTML=players.map(p=>`<tr><td>${esc(p.nom)}</td><td>${esc(POS[p.pos].n)}</td><td>${esc(ETAPAS[ETI[p.eta]][1])}</td><td>${esc(LES.find(l=>l.k===p.les).n)}</td><td><span class="chip ph" style="background:${phColor(+p.ph)}">${PH[+p.ph].k}</span></td><td class="row"><button class="btn" data-open="${p.id}">Abrir plan</button><button class="btn" data-del="${p.id}" aria-label="Quitar ${esc(p.nom)}">Quitar</button></td></tr>`).join("")||`<tr><td colspan="6" class="empty">Sin jugadores. Añade el primero arriba.</td></tr>`;
-  fillJug();
+  fillJug(); try{ renderPCards(); }catch(e){}
 }
 $("#p-body").addEventListener("click",ev=>{
   const o=ev.target.closest("[data-open]"), d=ev.target.closest("[data-del]");
@@ -755,7 +798,7 @@ $("#p-body").addEventListener("click",ev=>{
 });
 $("#add-player").addEventListener("submit",ev=>{ev.preventDefault(); const nom=$("#p-nom").value.trim(); if(!nom)return;
   const np={id:"p"+Date.now(),nom,pos:$("#p-pos").value,eta:$("#p-eta").value,les:$("#p-les").value,ph:+$("#p-fase").value}; players.push(np); persistPlayer(np);
-  savePlayers(); renderPlayers(); $("#p-nom").value=""; toast("Jugador añadido");});
+  savePlayers(); renderPlayers(); $("#p-nom").value=""; $("#p-add").open=false; toast("Jugador añadido");});
 
 // catálogo
 function renderCat(){
@@ -841,6 +884,11 @@ function doseKey(id){return (state.jug||"general")+"|"+id}
 function getDose(e){return Object.assign({},recDose(e),DOSE[doseKey(e.id)]||{})}
 function setDose(id,f,v){const k=doseKey(id); DOSE[k]=Object.assign({},DOSE[k]||{},{[f]:v}); saveDose();}
 function doseLine(d){return `${d.s}${/[a-záéíóú]/i.test(d.s)?"":" series"} × ${d.r}${d.c?" · "+d.c:""}`}
+const DOSE_OPEN=new Set(); const UI={moreEx:false,moreTc:false};
+function doseChanged(e){ const o=DOSE[doseKey(e.id)]; if(!o) return false; const r=recDose(e); return ["s","r","c"].some(k=>o[k]!=null&&String(o[k])!==String(r[k]??"")); }
+function doseBlock(e,labC){ const d=getDose(e), ch=doseChanged(e);
+  if(!DOSE_OPEN.has(e.id)) return `<div class="dose-line"><span class="dl-txt">${esc(doseLine(d))}</span>${ch?'<span class="chip claude">Ajustada</span>':""}<button type="button" class="lnk" data-dedit="${e.id}" aria-label="Editar dosis de ${esc(e.n)}">Editar dosis</button></div>`;
+  return `<div class="dose dose-open"><label for="ds-${e.id}">Series<input type="text" id="ds-${e.id}" data-dose="s" data-id="${e.id}" value="${esc(d.s)}"></label><label for="dr-${e.id}">Reps / tiempo<input type="text" id="dr-${e.id}" data-dose="r" data-id="${e.id}" value="${esc(d.r)}"></label><label for="dc-${e.id}">${labC||"Carga"}<input type="text" id="dc-${e.id}" data-dose="c" data-id="${e.id}" value="${esc(d.c)}"></label><div class="dose-act"><button type="button" class="btn" data-dedit="${e.id}">Listo</button><button type="button" class="lnk dose-reset${ch?"":" hidden"}" data-reset="${e.id}">Volver a la recomendación</button></div></div>`; }
 
 // material
 const MAT={
@@ -1008,7 +1056,7 @@ function renderPV(){
   const jug=players.find(x=>x.id===state.jug); const nom=jug?jug.nom.replace(/^Ejemplo · /,""):"Jugador";
   const l=LES.find(x=>x.k===state.les); const n=items.length+(kids?1:0); const d=Object.values(pv.done).filter(Boolean).length;
   const log=SES.filter(s=>s.origen==="realizada"&&(s.jugadorId||"")===(state.jug||"")).sort((a,b)=>a.fecha.localeCompare(b.fecha)).map(s=>({f:new Date(s.fecha).toLocaleDateString("es-ES"),d:s.hechos,n:s.total,p:s.dolor}));
-  const exHtml=(kids?[{id:"KIDS",n:"Calentamiento FIFA 11+ Kids",x:KIDS.map(k=>k.n).join(" · ")}]:[]).concat(items).map(e=>`<div class="pv-ex${pv.done[e.id]?" done":""}"><button class="pv-check" type="button" data-done="${e.id}" aria-pressed="${!!pv.done[e.id]}" aria-label="Marcar ${esc(e.n)} como hecho">${pv.done[e.id]?"✓":""}</button><div><div class="pv-exname">${esc(e.n)}</div>${e.f==="TC"?`<ol class="tc-steps pv-exx">${e.pl.map(s=>`<li>${esc(s)}</li>`).join("")}</ol><div class="pv-exx">Necesitas: ${esc(e.mat.join(", ").toLowerCase())}</div>`:(e.x?`<div class="pv-exx">${esc(e.x)}</div>`:"")}${e.id&&byId[e.id]?`<div class="pv-dose">${esc(doseLine(getDose(e)))}</div>`:""}<div class="pv-video">Vídeo del ejercicio (pendiente de grabar)</div></div></div>`).join("");
+  const exHtml=(kids?[{id:"KIDS",n:"Calentamiento FIFA 11+ Kids",x:KIDS.map(k=>k.n).join(" · ")}]:[]).concat(items).map(e=>`<div class="pv-ex${pv.done[e.id]?" done":""}"><button class="pv-check" type="button" data-done="${e.id}" aria-pressed="${!!pv.done[e.id]}" aria-label="Marcar ${esc(e.n)} como hecho">${pv.done[e.id]?"✓":""}</button><div><div class="pv-exname">${esc(e.n)}</div>${e.f==="TC"?`<ol class="tc-steps pv-exx">${e.pl.map(s=>`<li>${esc(s)}</li>`).join("")}</ol><div class="pv-exx">Necesitas: ${esc(e.mat.join(", ").toLowerCase())}</div>`:(e.x?`<div class="pv-exx">${esc(e.x)}</div>`:"")}${e.id&&byId[e.id]?`<div class="pv-dose">${esc(doseLine(getDose(e)))}</div>`:""}</div></div>`).join("");
   $("#pv").innerHTML=`<div class="pv-head"><div class="pv-hi">Hola, ${esc(nom)}</div><div class="pv-title">Tu sesión de hoy</div><div class="pv-steps">${PH.map((p,i)=>`<span class="${i<=state.ph?"on":""}"></span>`).join("")}</div><div class="pv-steplbl">${PH[state.ph].k} · ${esc(PH[state.ph].t)} · ${esc(l.n)}</div></div>
   <div class="pv-body">
    <div class="pv-box"><h4>Tu objetivo ahora</h4><p>${esc(PLAIN[state.ph])}</p></div>
@@ -1390,6 +1438,49 @@ $("#theme-btn").addEventListener("click",()=>{ const next=document.documentEleme
   document.documentElement.setAttribute("data-theme",next); try{localStorage.setItem("cdg-readapt-tema",next)}catch(e){} paintThemeBtn(); if(typeof renderEvo==="function"&&!$("#v-evolucion").classList.contains("hidden")) renderEvo(); });
 paintThemeBtn();
 
+// ===================== PORTADA: JUGADORES =====================
+function playerStatus(p){
+  const today=hoyL(), lx=p.lx||{}, out={alerts:[]};
+  out.dia=lx.fecha?daysBetween(lx.fecha,today):null; out.falta=lx.alta?daysBetween(today,lx.alta):null;
+  const seg=SEG.filter(s=>(s.jugadorId||"")===p.id).sort((a,b)=>String(b.fecha).localeCompare(String(a.fecha)));
+  const ses=SES.filter(s=>s.origen==="realizada"&&(s.jugadorId||"")===p.id).sort((a,b)=>b.fecha.localeCompare(a.fecha));
+  out.seg=seg[0]; out.ses=ses[0];
+  const has=v=>v!=null&&v!=="";
+  if(out.seg){ const r=out.seg; if(has(r.dolor)&&+r.dolor>3) out.alerts.push(["",`Dolor ${r.dolor}/10 (${fmtDia(r.fecha).toLowerCase()})`]);
+    if(has(r.dolor24)&&+r.dolor24>3) out.alerts.push(["",`Dolor a las 24 h ${r.dolor24}/10`]); }
+  if(out.ses){ const sg=sugerir(out.ses);
+    if(sg.tipo==="parar") out.alerts.push(["","Última sesión: parar y avisar al médico"]);
+    else if(sg.tipo==="bajar") out.alerts.push(["w","Última sesión: bajar la carga"]);
+    if(out.ses.valEnt==null) out.alerts.push(["w","Falta tu valoración de la última sesión"]); }
+  if(out.falta!=null&&out.falta<0) out.alerts.push(["",`${-out.falta} días sobre el alta prevista`]);
+  if(!lx.fecha) out.alerts.push(["n","Sin datos de la lesión"]);
+  out.peso=out.alerts.filter(a=>a[0]==="").length*10+out.alerts.filter(a=>a[0]==="w").length;
+  return out;
+}
+function renderPCards(){
+  const box=$("#p-cards"); if(!box) return;
+  let st; try{ st=players.map(p=>({p,s:playerStatus(p)})); }catch(e){ return; }
+  st.sort((a,b)=>b.s.peso-a.s.peso||a.p.nom.localeCompare(b.p.nom,"es"));
+  $("#p-count").textContent=players.length?`${players.length} jugador${players.length>1?"es":""}`:"";
+  if(!players.length){ box.innerHTML=`<div class="pcard" style="grid-column:1/-1"><h3>Empieza por tu primer jugador</h3><p class="pc-last">Con su lesión y su fase, la app te prepara el plan de cada sesión y sigue su evolución.</p><div class="pc-act"><button class="btn primary" type="button" data-pnew>Añadir jugador</button></div></div>`; return; }
+  box.innerHTML=st.map(({p,s})=>{ const nom=p.nom.replace(/^Ejemplo · /,""), L=LES.find(l=>l.k===p.les), lx=p.lx||{};
+    const lado=lx.lado&&lx.lado!=="na"?" · "+lbl(LX_LADO,lx.lado).toLowerCase():"";
+    const nums=`<div class="pc-nums"><div><b>${s.dia!=null?s.dia:"—"}</b><span>días de lesión</span></div><div><b>${PH[+p.ph].k}</b><span>${esc(PH[+p.ph].t)}</span></div>${s.falta==null?`<div><b>—</b><span>sin alta prevista</span></div>`:s.falta>=0?`<div><b>${s.falta}</b><span>días hasta el alta</span></div>`:`<div class="late"><b>+${-s.falta}</b><span>días de retraso</span></div>`}</div>`;
+    const lastBits=[]; if(s.seg){ const r=s.seg; const v=[]; if(r.dolor!==""&&r.dolor!=null) v.push("dolor "+r.dolor+"/10"); if(r.rpe!==""&&r.rpe!=null) v.push("RPE "+r.rpe); lastBits.push(`Registro: ${fmtDia(r.fecha).toLowerCase()}${v.length?" · "+v.join(" · "):""}`); }
+    if(s.ses) lastBits.push(`Sesión hecha: ${new Date(s.ses.fecha).toLocaleDateString("es-ES")} · ${s.ses.hechos}/${s.ses.total}`);
+    return `<article class="pcard" style="--pc:${phColor(+p.ph)}"><div class="pc-top"><div><h3>${esc(nom)}</h3><div class="pf-sub">${esc(L?L.n:"")}${esc(lado)} · ${esc(POS[p.pos].n)}</div></div><span class="chip ph" style="background:${phColor(+p.ph)}">${PH[+p.ph].k}</span></div>
+      ${nums}${s.alerts.length?`<div class="pc-alerts">${s.alerts.map(a=>`<span class="pc-alert ${a[0]}">${esc(a[1])}</span>`).join("")}</div>`:""}
+      <div class="pc-last">${lastBits.length?esc(lastBits.join(" · ")):"Todavía sin registros ni sesiones hechas."}</div>
+      <div class="pc-act"><button class="btn primary" type="button" data-pgo="plan" data-pid="${p.id}">Plan de sesión</button><button class="btn" type="button" data-pgo="evolucion" data-pid="${p.id}">Evolución</button><button class="btn" type="button" data-pgo="historial" data-pid="${p.id}">Historial</button></div></article>`; }).join("");
+}
+function selectPlayer(id){ const p=players.find(x=>x.id===id); if(!p) return; state.jug=p.id; Object.assign(state,{les:p.les,pos:p.pos,eta:p.eta,ph:+p.ph,swap:{},off:{}}); $("#f-les").value=p.les;$("#f-pos").value=p.pos;$("#f-eta").value=p.eta; fillJug(); render(); }
+function openNewPlayer(){ const d=$("#p-add"); d.open=true; d.scrollIntoView({behavior:"smooth",block:"start"}); setTimeout(()=>$("#p-nom").focus(),200); }
+$("#p-new").addEventListener("click",openNewPlayer);
+$("#p-cards").addEventListener("click",ev=>{ if(ev.target.closest("[data-pnew]")){ openNewPlayer(); return; }
+  const b=ev.target.closest("[data-pgo]"); if(!b) return; const id=b.dataset.pid, v=b.dataset.pgo; selectPlayer(id);
+  if(v==="evolucion"){ $("#e-jug").value=""; dl.loadedFor=null; }
+  show(v); if(v==="historial"){ $("#h-jug").value=id; renderHist(); } window.scrollTo(0,0); });
+
 // ===================== BORRAR JUGADOR · CONFIRMACIÓN =====================
 let confOk=null;
 function confirmBox(title,text,okLabel,onOk){ $("#conf-title").textContent=title; $("#conf-text").textContent=text; $("#conf-ok").textContent=okLabel; confOk=onOk; $("#conf-ov").classList.remove("hidden"); setTimeout(()=>$("#conf-no").focus(),30); }
@@ -1599,10 +1690,10 @@ $("#add-form").addEventListener("submit",ev=>{ ev.preventDefault(); const n=$("#
 
 // navegación
 const VIEWS=["plan","vistajugador","jugadores","evolucion","historial","catalogo","lesiones","material","supabase"];
-function show(v){VIEWS.forEach(x=>{$("#v-"+x).classList.toggle("hidden",x!==v)}); document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-selected",b.dataset.view===v)); if(v==="vistajugador") renderPV(); if(v==="material") renderMat(); if(v==="historial") renderHist(); if(v==="evolucion") renderEvo(); if(location.hash!=="#"+v) history.replaceState(null,"","#"+v);}
+function show(v){VIEWS.forEach(x=>{$("#v-"+x).classList.toggle("hidden",x!==v)}); document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-selected",b.dataset.view===v)); if(v==="vistajugador") renderPV(); if(v==="material") renderMat(); if(v==="historial") renderHist(); if(v==="evolucion") renderEvo(); if(v==="jugadores") renderPCards(); if(location.hash!=="#"+v) history.replaceState(null,"","#"+v);}
 document.querySelector("nav").addEventListener("click",ev=>{const b=ev.target.closest("button[data-view]"); if(b) show(b.dataset.view);});
 window.addEventListener("hashchange",()=>{const h=location.hash.slice(1); if(VIEWS.includes(h)) show(h);});
-const h0=location.hash.slice(1); show(VIEWS.includes(h0)?h0:"plan");
+const h0=location.hash.slice(1); show(VIEWS.includes(h0)?h0:"jugadores");
 render(); renderPlayers(); renderCat();
 
 // PDF de la sesión
